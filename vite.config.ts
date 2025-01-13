@@ -1,15 +1,20 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import dts from 'vite-plugin-dts'
+import { libInjectCss } from 'vite-plugin-lib-inject-css'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), dts({ tsconfigPath: './tsconfig.app.json' }), libInjectCss()],
   build: {
     lib: {
-    entry: "src/index.tsx",
-    name: 'jop',
-    formats: ["es", "umd"],
-    fileName: (format) => `index.${format}.js`,
-    }
+      entry: 'src/index.tsx',
+      name: 'jop',
+      formats: ['es'],
+      fileName: (format) => `index.${format}.js`,
     },
+    rollupOptions: {
+      external: ['react', 'react/jsx-runtime'],
+    },
+  },
 })
