@@ -1,0 +1,71 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter-Regular.ttf') format('ttf');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter_24pt-Medium.ttf') format('ttf');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter_24pt-SemiBold.ttf') format('ttf');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter_24pt-Bold.ttf') format('ttf');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.wrapper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0f0f0f;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  font-optical-sizing: auto;
+  color: #eeffe8;
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-width: 651px;
+  border-right: 1px solid var(--Mono-300, #202020);
+  background: var(--Mono-100, #0f0f0f);
+  backdrop-filter: blur(64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form {
+  padding: 0px 64px;
+  width: 100%;
+}
+
+.form > h1 {
+  color: var(--Primary-100---Light, #eeffe8);
+  font-kerning: none;
+  font-feature-settings: 'liga' off;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 32px; /* 100% */
+  letter-spacing: -0.64px;
+}

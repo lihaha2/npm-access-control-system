@@ -3,7 +3,7 @@
   "private": false,
   "author": "Mikhail Likhachev",
   "license": "MIT",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "type": "module",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -14,7 +14,9 @@
   },
   "peerDependencies": {
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "viem": "^2.22.8",
+    "wagmi": "^2.14.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
@@ -34,10 +36,6 @@
   },
   "main": "./dist/index.umd.js",
   "module": "./dist/index.es.js",
-  "repository": {
-    "type": "git",
-    "url": "https://gitlab.ent-dx.com/entangle/whitelist/front-npm"
-  },
   "exports": {
     ".": {
       "import": "./dist/index.es.js",

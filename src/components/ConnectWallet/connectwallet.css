@@ -1,0 +1,6 @@
+.card_content_connect {
+  padding: 0 24px;
+  display: flex;
+  justify-content: stretch;
+  align-self: stretch;
+}

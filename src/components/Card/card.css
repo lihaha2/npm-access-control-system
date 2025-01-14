@@ -1,0 +1,31 @@
+.card {
+  display: flex;
+  padding-bottom: 32px;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid var(--Mono-300, #202020);
+  background: var(--Mono-200, #141414);
+}
+
+.card_title {
+  display: flex;
+  height: 68px;
+  padding: 0px 24px;
+  align-items: center;
+  align-self: stretch;
+  border-bottom: 1px solid var(--Mono-300, #202020);
+}
+
+.card_title > h2 {
+  margin: 0;
+  padding: 0;
+  color: var(--Primary-100---Light, #eeffe8);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px; /* 111.111% */
+  letter-spacing: -0.36px;
+}
