@@ -12,6 +12,7 @@
   width: 100%;
 
   color: var(--Mono-100, #0f0f0f);
+  font-family: inherit;
   font-kerning: none;
   font-feature-settings: 'liga' off;
   font-size: 16px;
@@ -30,4 +31,49 @@
 .button_secondary {
   color: var(--Primary-100---Light, #eeffe8);
   background: var(--Primary-1100---Dark, #2b2f29);
+}
+
+.backButton {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 44px 0 0 64px;
+  width: max-content;
+  /* position: absolute;
+  left: 64px;
+  top: 44px; */
+  cursor: pointer;
+
+  font-family: inherit;
+}
+
+.backButton_content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--Primary-100---Light, #eeffe8);
+  text-align: center;
+  font-family: inherit;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 16px; /* 100% */
+  letter-spacing: -0.32px;
+}
+
+.backButton_icon {
+  stroke: aliceblue;
+}
+
+@media (max-width: 1024px) {
+  .backButton {
+    margin: 44px 0 0 32px;
+  }
+}
+
+@media (max-width: 500px) {
+  .backButton {
+    margin: 44px 0 0 16px;
+  }
 }

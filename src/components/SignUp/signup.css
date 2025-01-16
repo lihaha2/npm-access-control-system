@@ -35,9 +35,46 @@
   background: var(--Mono-300, #202020);
   color: var(--Primary-100---Light, #eeffe8);
 
+  font-family: inherit;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
   line-height: 16px; /* 114.286% */
   letter-spacing: -0.28px;
+}
+
+.signup_form_successTexts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.signup_form_successTexts > h4 {
+  color: var(--Primary-100---Light, #eeffe8);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px; /* 125% */
+  letter-spacing: -0.32px;
+  margin: 0;
+}
+
+.signup_form_successTexts > p {
+  color: rgba(238, 255, 232, 0.75);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px; /* 125% */
+  letter-spacing: -0.32px;
+
+  margin: 0;
+}
+
+.signup_form_shareon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }

@@ -3,7 +3,7 @@
   "private": false,
   "author": "Mikhail Likhachev",
   "license": "MIT",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "type": "module",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -16,7 +16,8 @@
     "react": "^18",
     "react-dom": "^18",
     "viem": "^2.22.8",
-    "wagmi": "^2.14.7"
+    "wagmi": "^2.14.7",
+    "@tanstack/react-query": "^5.64.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

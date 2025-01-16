@@ -15,6 +15,7 @@
   height: 68px;
   padding: 0px 24px;
   align-items: center;
+  justify-content: space-between;
   align-self: stretch;
   border-bottom: 1px solid var(--Mono-300, #202020);
 }

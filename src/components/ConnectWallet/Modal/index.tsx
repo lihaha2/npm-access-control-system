@@ -1,0 +1,65 @@
+import { createPortal } from 'react-dom'
+import { Modal } from './Modal'
+import ModalButton from './ModalButton'
+import { walletIcons } from '../../../constants/wallets'
+import useAccount from '../../../hooks/useAccount'
+import type { Connector } from '@wagmi/core'
+
+const ConnectModal = ({
+  isOpen,
+  setIsOpen,
+}: {
+  isOpen: boolean
+  setIsOpen: (isOpen: boolean) => void
+}) => {
+  const { uniqueConnectors, walletconnectConnector } = useAccount()
+  if (!isOpen) return null
+
+  const handleClose = () => setIsOpen(false)
+
+  const handleConnect = (connector: Connector) => async () => {
+    await connector.connect()
+  }
+
+  return createPortal(
+    <Modal title='Connect Wallet' handleClose={handleClose}>
+      <>
+        <div className='modal_connectors'>
+          {uniqueConnectors.map((connector) => (
+            <ModalButton
+              key={connector.id}
+              onClick={handleConnect(connector)}
+              iconSrc={
+                connector.icon ||
+                walletIcons[
+                  connector.name
+                    .toLowerCase()
+                    .replaceAll('wallet', '')
+                    .replaceAll(' ', '') as keyof typeof walletIcons
+                ] ||
+                walletIcons.undefined
+              }
+              tag={connector?.icon ? 'Installed' : undefined}
+            >
+              {connector.name}
+            </ModalButton>
+          ))}
+        </div>
+        {walletconnectConnector && (
+          <div className='modal_walletconnector w-full flex py-6 border-t border-neutral-400'>
+            <ModalButton
+              onClick={handleConnect(walletconnectConnector)}
+              iconSrc={walletIcons.connect}
+              tag='QR Code'
+            >
+              {walletconnectConnector?.name}
+            </ModalButton>
+          </div>
+        )}
+      </>
+    </Modal>,
+    document.getElementById('access_modal_root') as Element
+  )
+}
+
+export default ConnectModal

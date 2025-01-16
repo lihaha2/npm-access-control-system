@@ -1,5 +1,4 @@
-'use client'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Connector } from 'wagmi'
 import { useAccount as useWagmiAccount, useDisconnect, useConnect } from 'wagmi'
 import type { Address } from 'viem'
@@ -51,10 +50,28 @@ const useAccount = () => {
     setAddress(wagmiAddress)
   }, [wagmiAddress, isConnected])
 
+  const { uniqueConnectors, walletconnectConnector } = useMemo(() => {
+    const uniqueConnectors = [
+      ...new Map(
+        connectors.map((connector) => [
+          connector.name.toLowerCase().replaceAll('wallet', '').replaceAll(' ', ''),
+          connector,
+        ])
+      ).values(),
+    ].filter(({ name }) => name.toLowerCase() !== 'walletconnect')
+    const walletconnectConnector = connectors.find(
+      ({ name }) => name.toLowerCase() === 'walletconnect'
+    )
+
+    return { uniqueConnectors, walletconnectConnector }
+  }, [connectors])
+
   return {
     address,
     connector,
-    connectors,
+    connectors: { ...uniqueConnectors, walletconnectConnector },
+    uniqueConnectors,
+    walletconnectConnector,
     disconnect,
     connect,
   }
