@@ -3,7 +3,7 @@
   "private": false,
   "author": "Mikhail Likhachev",
   "license": "MIT",
-  "version": "1.0.7",
+  "version": "1.0.10",
   "type": "module",
   "types": "dist/index.d.ts",
   "scripts": {

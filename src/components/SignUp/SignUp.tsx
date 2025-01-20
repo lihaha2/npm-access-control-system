@@ -5,6 +5,8 @@ import useAccount from '../../hooks/useAccount'
 
 import './signup.css'
 import twitterIcon from '../../assets/twitter.svg'
+import ErrorMessage from './ErrorMessage'
+import { isAddress } from 'viem'
 
 interface SignUpProps {
   children: ReactNode
@@ -27,6 +29,8 @@ const SignUp = ({
   setInWait,
 }: SignUpProps) => {
   const [isSuccess, setIsSuccess] = useState(false)
+  const [isWalletError, setIsWalletError] = useState(false)
+  const [isCodeError, setIsCodeError] = useState(false)
   const [wallet, setWallet] = useState('')
   const [promoCode, setPromoCode] = useState('')
   const { address } = useAccount()
@@ -34,11 +38,22 @@ const SignUp = ({
   const handleChangeWallet: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     const val = e.target.value
     setWallet(val)
+    setIsWalletError(false)
   }
 
-  const handleChangePromoCode: React.ChangeEventHandler<HTMLInputElement> = (e) => {
+  const handleBlurWallet: React.ChangeEventHandler<HTMLInputElement> = (e) => {
+    const val = e.target.value
+    setIsWalletError(!isAddress(val))
+  }
+  const handleBlurPromoCode: React.ChangeEventHandler<HTMLInputElement> = (e) => {
+    const val = e.target.value
+    setIsCodeError(val === 'jopa')
+  }
+
+  const handleChangePromoCode: React.ChangeEventHandler<HTMLInputElement> = async (e) => {
     const val = e.target.value
     setPromoCode(val)
+    setIsCodeError(false)
   }
 
   const handleSubmit = async () => {
@@ -51,8 +66,8 @@ const SignUp = ({
       return
     }
 
-    if (!wallet) {
-      console.log('sign up: empty wallet field')
+    if (!wallet || isWalletError) {
+      console.log('sign up: incorrect wallet field')
       return
     }
 
@@ -95,8 +110,11 @@ const SignUp = ({
               <input
                 value={wallet}
                 onChange={handleChangeWallet}
-                placeholder='* Paste your wallet address here'
+                onBlur={handleBlurWallet}
+                placeholder='Paste your EVM wallet address here'
+                className={isWalletError ? 'input_group__input___error' : ''}
               />
+              {isWalletError && <ErrorMessage>Invalid EVM wallet address</ErrorMessage>}
             </div>
             {children}
             <div className='input_group'>
@@ -104,12 +122,18 @@ const SignUp = ({
               <input
                 value={promoCode}
                 onChange={handleChangePromoCode}
+                onBlur={handleBlurPromoCode}
                 placeholder='Paste access code if you have one'
+                className={isCodeError ? 'input_group__input___error' : ''}
               />
+              {isCodeError && <ErrorMessage>This access code doesn't exists</ErrorMessage>}
             </div>
           </>
         )}
-        <Button onClick={handleSubmit} disabled={isSuccess ? isSuccess && !twitter : !wallet}>
+        <Button
+          onClick={handleSubmit}
+          disabled={isSuccess ? isSuccess && !twitter : !wallet || isWalletError}
+        >
           {isSuccess && twitter ? (
             <span className='signup_form_shareon'>
               Share on <img src={twitterIcon} width={16} height={16} />

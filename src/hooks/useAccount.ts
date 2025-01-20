@@ -54,7 +54,7 @@ const useAccount = () => {
     const uniqueConnectors = [
       ...new Map(
         connectors.map((connector) => [
-          connector.name.toLowerCase().replaceAll('wallet', '').replaceAll(' ', ''),
+          connector.name.toLowerCase().replaceAll('wallet', '').trim(),
           connector,
         ])
       ).values(),

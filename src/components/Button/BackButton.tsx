@@ -5,7 +5,7 @@ const BackButton = ({ backUrl, children }: { backUrl?: string; children?: ReactN
     children || (
       <button
         onClick={() => window.open(backUrl)}
-        className={`backButton ${!backUrl && !children && 'hidden'}`}
+        className={`backButton ${!backUrl && !children && 'invisible'}`}
       >
         <div className='backButton_content'>
           <svg
