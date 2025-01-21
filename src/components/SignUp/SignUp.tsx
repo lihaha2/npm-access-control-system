@@ -6,12 +6,15 @@ import useAccount from '../../hooks/useAccount'
 import './signup.css'
 import twitterIcon from '../../assets/twitter.svg'
 import ErrorMessage from './ErrorMessage'
-import { isAddress } from 'viem'
+import { type Address, isAddress } from 'viem'
+import { checkCode, joinWaitlist } from '../../constants/api'
 
 interface SignUpProps {
   children: ReactNode
-  projectId: string
+  projectId: number
   isWhitelisted: boolean
+  account: ReturnType<typeof useAccount>
+  additional_info?: Record<string, string>
   setIsWhitelisted: React.Dispatch<React.SetStateAction<boolean>>
   setInWait: React.Dispatch<React.SetStateAction<boolean>>
   twitter?: {
@@ -23,8 +26,10 @@ interface SignUpProps {
 const SignUp = ({
   children,
   projectId,
+  account,
   isWhitelisted,
   twitter,
+  additional_info,
   setIsWhitelisted,
   setInWait,
 }: SignUpProps) => {
@@ -33,8 +38,8 @@ const SignUp = ({
   const [isCodeError, setIsCodeError] = useState(false)
   const [wallet, setWallet] = useState('')
   const [promoCode, setPromoCode] = useState('')
-  const { address } = useAccount()
-  console.log(projectId)
+  const { address } = account
+  // console.log(projectId)
   const handleChangeWallet: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     const val = e.target.value
     setWallet(val)
@@ -73,12 +78,28 @@ const SignUp = ({
 
     try {
       if (promoCode) {
-        setIsWhitelisted(true)
+        const isCodeValid = await checkCode({
+          address: account.address as Address,
+          access_code: promoCode,
+          project_id: projectId,
+          additional_info,
+        })
+        setIsCodeError(!isCodeValid)
+        setIsWhitelisted(isCodeValid)
         setIsSuccess(true)
         return
       }
-      setInWait(true)
-      setIsSuccess(true)
+
+      const isWaitlisted = await joinWaitlist({
+        address: account.address as Address,
+        project_id: projectId,
+        additional_info,
+      })
+
+      if (typeof isWaitlisted !== 'undefined') {
+        setInWait(isWaitlisted)
+        setIsSuccess(true)
+      }
     } catch (error) {
       console.log('sign up:', error)
     }
@@ -108,6 +129,7 @@ const SignUp = ({
             <div className='input_group'>
               <h3>Wallet</h3>
               <input
+                id='wallet'
                 value={wallet}
                 onChange={handleChangeWallet}
                 onBlur={handleBlurWallet}
@@ -120,6 +142,7 @@ const SignUp = ({
             <div className='input_group'>
               <h3>Access Code</h3>
               <input
+                id='code'
                 value={promoCode}
                 onChange={handleChangePromoCode}
                 onBlur={handleBlurPromoCode}

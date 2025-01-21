@@ -6,7 +6,6 @@
   outline-width: 0px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
   height: 100%;
   width: 100%;
 }

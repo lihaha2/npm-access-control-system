@@ -7,18 +7,20 @@ import type { Connector } from '@wagmi/core'
 
 const ConnectModal = ({
   isOpen,
+  account,
   setIsOpen,
 }: {
   isOpen: boolean
+  account: ReturnType<typeof useAccount>
   setIsOpen: (isOpen: boolean) => void
 }) => {
-  const { uniqueConnectors, walletconnectConnector } = useAccount()
+  const { uniqueConnectors, walletconnectConnector, connect } = account
   if (!isOpen) return null
 
   const handleClose = () => setIsOpen(false)
 
   const handleConnect = (connector: Connector) => async () => {
-    await connector.connect()
+    await connect(connector)
   }
 
   return createPortal(

@@ -2,28 +2,33 @@ import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from
 import Button from '../Button/Button'
 import Card from '../Card/Card'
 import './connectwallet.css'
-import useAccount from '../../hooks/useAccount'
+import type useAccount from '../../hooks/useAccount'
 import partyIcon from '../../assets/party.svg'
 import ConnectModal from './Modal'
 
 const ConnectWallet = ({
   isWhitelisted,
   isInWait,
+  projectId,
+  account,
   setIsWhitelisted,
   setIsOpenDapp,
 }: {
   isWhitelisted: boolean
   isInWait: boolean
+  projectId: number
+  account: ReturnType<typeof useAccount>
   setIsWhitelisted: Dispatch<SetStateAction<boolean>>
   setIsOpenDapp: Dispatch<SetStateAction<boolean>>
 }) => {
   const [isOpen, setIsOpen] = useState(false)
-  const { address, connector, disconnect } = useAccount()
+  const { address, connector, disconnect } = account
 
   const handleDisconnect = () => disconnect({ connector })
 
   const handleClick = () => {
     if (!address) {
+      handleDisconnect()
       setIsOpen(true)
     }
     if (address && isWhitelisted) {
@@ -40,9 +45,8 @@ const ConnectWallet = ({
     if (!address) {
       return
     }
-
     setIsOpen(false)
-  }, [address])
+  }, [address, projectId])
 
   const cardProps = useMemo(() => {
     if (!address)
@@ -71,7 +75,7 @@ const ConnectWallet = ({
     return {
       title: 'Please wait',
     }
-  }, [address, isWhitelisted])
+  }, [address, isInWait, isWhitelisted])
 
   return (
     <>
@@ -103,7 +107,7 @@ const ConnectWallet = ({
           </div>
         )}
       </Card>
-      <ConnectModal {...{ isOpen, setIsOpen }} />
+      <ConnectModal {...{ isOpen, setIsOpen, account }} />
     </>
   )
 }

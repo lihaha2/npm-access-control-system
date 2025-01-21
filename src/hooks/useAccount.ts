@@ -1,16 +1,64 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Connector } from 'wagmi'
-import { useAccount as useWagmiAccount, useDisconnect, useConnect } from 'wagmi'
+import {
+  useAccount as useWagmiAccount,
+  useDisconnect,
+  useConnect,
+  useConnectorClient,
+} from 'wagmi'
 import type { Address } from 'viem'
 import { walletLinks } from '../constants/wallets'
+import { signMessage } from 'viem/actions'
 
 const useAccount = () => {
+  const [isSigned, setIsSigned] = useState<boolean>(false)
   const [address, setAddress] = useState<Address | undefined>(undefined)
-  const { address: wagmiAddress, isConnected, connector } = useWagmiAccount()
-
+  const { address: wagmiAddress, connector } = useWagmiAccount()
+  const { data: client } = useConnectorClient()
   const { disconnect } = useDisconnect()
 
-  const { connect: wagmiConnect, connectors } = useConnect()
+  useEffect(() => {
+    if (address && wagmiAddress !== address) {
+      disconnect()
+      setIsSigned(false)
+      return
+    }
+
+    if (wagmiAddress !== address) {
+      setIsSigned(false)
+      return
+    }
+  }, [address, disconnect, wagmiAddress])
+
+  const { connect: wagmiConnect, connectors, isSuccess, reset } = useConnect()
+
+  const handleSign = async () => {
+    reset()
+    if (!client) {
+      return disconnect()
+    }
+    try {
+      const signature = await signMessage(client, {
+        account: client.account,
+        message: `I confirm that I am the owner of the wallet: \n${wagmiAddress}`,
+      })
+      console.log({ signature })
+      if (!signature) {
+        disconnect()
+      }
+      setIsSigned(true)
+    } catch (_error) {
+      disconnect()
+    }
+  }
+
+  useEffect(() => {
+    if (!client || !isSuccess) {
+      return
+    }
+    handleSign()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [client, isSuccess])
 
   const connect = useCallback(
     async (connector: Connector) => {
@@ -44,11 +92,11 @@ const useAccount = () => {
   )
 
   useEffect(() => {
-    if (!isConnected || !wagmiAddress) {
+    if (!wagmiAddress || !isSigned) {
       return setAddress(undefined)
     }
     setAddress(wagmiAddress)
-  }, [wagmiAddress, isConnected])
+  }, [wagmiAddress, isSigned])
 
   const { uniqueConnectors, walletconnectConnector } = useMemo(() => {
     const uniqueConnectors = [

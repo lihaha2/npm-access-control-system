@@ -14,7 +14,14 @@ export default defineConfig({
       fileName: (format) => `index.${format}.js`,
     },
     rollupOptions: {
-      external: ['react', 'react/jsx-runtime', 'viem', 'wagmi', '@tanstack/react-query'],
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        'viem',
+        'wagmi',
+        '@tanstack/react-query',
+      ],
     },
   },
 })
