@@ -12,21 +12,71 @@ import type { Address } from 'viem/accounts'
 import './index.css'
 
 interface AccessControlModalProps {
-  title: ReactNode
+  /** title for the form */
+  title?: ReactNode
+  /** Get projectId from Administrator/Manager of project
+   * @example 12345678
+   */
   projectId: number
+  /** A children is what you want to wrap inside AccessControlModal (App/Page/Layout/Frame) */
   children?: ReactNode
+  /** additional JSX component for the registration form. The result of the component is passed to additionalInfo prop */
   additionalForm?: ReactNode
+  /** JSX component for inserting media files into the right side of the modal */
   media?: ReactNode
+  /** Custom JSX component for marquee if needed */
   marquee?: ReactNode
+  /** Custom JSX component for back button */
   backButton?: ReactNode
+  /** URL for back button */
   backUrl?: string
+  /** Disable the AccessControlModal if needed*/
   disabled?: boolean
+  //** Passes key-value information when the Sign Up button is clicked */
   additionalInfo?: Record<string, string>
+  /**
+   * Used for share button
+   * @example
+   * const uri = encodeURI(
+        `https://x.com/intent/post?text=${twitter.text}&url=${twitter?.url || ''}`
+      )
+   */
   twitter?: {
     text: string
     url?: string
   }
 }
+
+/**
+ * @requires should be inside the wagmi provider, tanstack/query-react provider.
+ * @requires react^18 react-dom^18 viem^2.22.8 wagmi^2.14.7 \@tanstack/react-query^5.64.1
+ * @example
+ * <AccessControlModal
+      title='Welcome to Trillion Beta'
+      projectId={12345678}
+      additionalForm={<FormItem isEligible={isEligible} setIsEligible={setIsEligible} />}
+      additionalInfo={{ isEligible: String(isEligible) }}
+      media={
+        <img src='https://blog.entangle.fi/content/images/size/w2000/2024/02/Introducing-Entangle.jpg' />
+      }
+      marquee={Array.from({ length: 100 }).flatMap(() => ' Welcome to Entangle ')}
+      backButton={
+        <img
+          src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Back-to-the-future-logo.svg/1200px-Back-to-the-future-logo.svg.png'
+          width={16 * 4}
+          height={9 * 4}
+        />
+      }
+      backUrl='https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Back-to-the-future-logo.svg/1200px-Back-to-the-future-logo.svg.png'
+      twitter={{
+        text: 'Simple text',
+        url: 'https://entangle.fi',
+      }}
+      disabled={false}
+  >
+    My App
+  </AccessControlModal>
+ */
 function AccessControlModal({
   title,
   children,
@@ -63,7 +113,7 @@ function AccessControlModal({
       <div className='content'>
         <BackButton backUrl={backUrl}>{backButton}</BackButton>
         <div className='form'>
-          <h1>{title}</h1>
+          <h1>{title || 'Access Control System'}</h1>
           <ConnectWallet
             isWhitelisted={isWhitelisted}
             isInWait={isInWait}
@@ -73,9 +123,6 @@ function AccessControlModal({
             setIsOpenDapp={setIsOpenDapp}
           />
           <OrDecor />
-          <div>
-            <noscript>Hello, its no script</noscript>
-          </div>
           <SignUp
             projectId={projectId}
             isWhitelisted={isWhitelisted}

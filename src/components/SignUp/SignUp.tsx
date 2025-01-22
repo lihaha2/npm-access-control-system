@@ -86,7 +86,7 @@ const SignUp = ({
         })
         setIsCodeError(!isCodeValid)
         setIsWhitelisted(isCodeValid)
-        setIsSuccess(true)
+        setIsSuccess(isCodeValid)
         return
       }
 
@@ -98,7 +98,7 @@ const SignUp = ({
 
       if (typeof isWaitlisted !== 'undefined') {
         setInWait(isWaitlisted)
-        setIsSuccess(true)
+        setIsSuccess(isWaitlisted)
       }
     } catch (error) {
       console.log('sign up:', error)
@@ -114,7 +114,7 @@ const SignUp = ({
   }, [address])
 
   return (
-    <Card title={isSuccess ? 'Successfully Signed Up' : 'Sign Up for Beta'}>
+    <Card title={isSuccess ? 'Successfully Signed Up' : 'Sign Up'}>
       <div className='signup_form'>
         {isSuccess && (
           <div className='signup_form_successTexts'>

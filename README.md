@@ -1,50 +1,161 @@
-# React + TypeScript + Vite
+<div align="center">
+  <a href="https://entangle.fi/">
+    <img src="https://docs.entangle.fi/~gitbook/image?url=https%3A%2F%2F4040807501-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F5AajewgFWO9EkufRORqL%252Fuploads%252FDfRGGJJASR0PFitX6rbx%252FTwitter%2520%281%29.png%3Falt%3Dmedia%26token%3D09e49fe6-1b92-4bed-82e6-730ba785afaf&width=1248&dpr=2&quality=100&sign=5fbbb9f4&sv=1" alt="Entangle" style="width:100%;"/>
+  </a>
+  <h1>AccessControlModal</h1>
+</div>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+## Table of Contents
+- [Installation](#installation)
+- [Requirments](#requirments)
+    - [Libs](#libs)
+    - [Font](#font)
+    - [Wrapper](#wrapper)
+- [Props](#props)
+- [Example](#example)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Installation
 
-## Expanding the ESLint configuration
+`npm i @entangle-labs/access-control-system-react`
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Requirments
 
-- Configure the top-level `parserOptions` property like this:
+### Libs
+  react^18 react-dom^18 viem^2.22.8 wagmi^2.14.7 @tanstack/react-query^5.64.1
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+### Font
+Import font Inter or use custom
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+  rel="stylesheet"
+/>
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+### Wrapper
+⚠️ Warning - AccessControlModal should be inside the wagmi provider, tanstack/query-react provider.
 
 ```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+<WagmiProvider config={config}>
+  <QueryClientProvider client={queryClient}>
+    <AccessControlModal projectId={12345678} />
+  </QueryClientProvider>
+</WagmiProvider>
+```
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+## Props
+```ts
+interface AccessControlModalProps {
+  /** title for the form */
+  title?: ReactNode
+  /** Get projectId from Administrator/Manager of project
+   * @example 12345678
+   */
+  projectId: number
+  /** A children is what you want to wrap inside AccessControlModal (App/Page/Layout/Frame) */
+  children?: ReactNode
+  /** additional JSX component for the registration form. The result of the component is passed to additionalInfo prop */
+  additionalForm?: ReactNode
+  /** JSX component for inserting media files into the right side of the modal */
+  media?: ReactNode
+  /** Custom JSX component for marquee if needed */
+  marquee?: ReactNode
+  /** Custom JSX component for back button */
+  backButton?: ReactNode
+  /** URL for back button */
+  backUrl?: string
+  /** Disable the AccessControlModal if needed*/
+  disabled?: boolean
+  //** Passes key-value information when the Sign Up button is clicked */
+  additionalInfo?: Record<string, string>
+  /**
+   * Used for share button
+   * @example
+   * const uri = encodeURI(
+        `https://x.com/intent/post?text=${twitter.text}&url=${twitter?.url || ''}`
+      )
+   */
+  twitter?: {
+    text: string
+    url?: string
+  }
+}
+```
+
+## Example
+```js
+import { StrictMode, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { WagmiProvider } from 'wagmi'
+import { config } from './constants/wagmiConfig'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+import AccessControlModal from '@entangle-labs/access-control-system-react'
+
+const FormItem = ({
+  isEligible,
+  setIsEligible,
+}: {
+  isEligible: boolean
+  setIsEligible: (isEligible: boolean) => void
+}) => {
+  const handleClick = () => {
+    setIsEligible(true)
+  }
+
+  return (
+    <div>
+      <p>Are you eligible?</p>
+      <button onClick={handleClick} disabled={isEligible}>
+        Yes
+      </button>
+    </div>
+  )
+}
+
+const App = () => {
+  const [isEligible, setIsEligible] = useState(false)
+  const [queryClient] = useState(() => new QueryClient())
+
+  return (
+    <StrictMode>
+      <WagmiProvider config={config}>
+        <QueryClientProvider client={queryClient}>
+          {/* <AccessControlModal projectId={12345678} /> */}
+          <AccessControlModal
+            title='Welcome to Trillion Beta'
+            projectId={12345678}
+            additionalForm={<FormItem isEligible={isEligible} setIsEligible={setIsEligible} />}
+            additionalInfo={{ isEligible: String(isEligible) }}
+            media={
+              <img src='https://blog.entangle.fi/content/images/size/w2000/2024/02/Introducing-Entangle.jpg' />
+            }
+            marquee={Array.from({ length: 100 }).flatMap(() => ' Welcome to Entangle ')}
+            backButton={
+              <img
+                src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Back-to-the-future-logo.svg/1200px-Back-to-the-future-logo.svg.png'
+                width={16 * 4}
+                height={9 * 4}
+              />
+            }
+            backUrl='https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Back-to-the-future-logo.svg/1200px-Back-to-the-future-logo.svg.png'
+            twitter={{
+              text: 'Simple text',
+              url: 'https://entangle.fi',
+            }}
+            disabled={false}
+          >
+            My App
+          </AccessControlModal>
+        </QueryClientProvider>
+      </WagmiProvider>
+    </StrictMode>
+  )
+}
+
+export default App
 ```

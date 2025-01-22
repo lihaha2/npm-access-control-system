@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: 'src/index.tsx',
-      name: 'jop',
+      name: '@entangle-labs/access-control-system-react',
       formats: ['es'],
       fileName: (format) => `index.${format}.js`,
     },

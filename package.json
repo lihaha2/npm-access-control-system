@@ -1,9 +1,9 @@
 {
-  "name": "hello-world-access-control-modal-react",
+  "name": "@entangle-labs/access-control-system-react",
   "private": false,
-  "author": "Mikhail Likhachev",
+  "author": "entangle-labs",
   "license": "MIT",
-  "version": "1.0.12",
+  "version": "0.0.2",
   "type": "module",
   "types": "dist/index.d.ts",
   "scripts": {

@@ -5,7 +5,8 @@ export interface LastWaitlistItem {
   created_at: string
 }
 
-export const api = (...[url, init]: Parameters<typeof fetch>) => fetch(`[host]${url}`, init)
+export const api = (...[url, init]: Parameters<typeof fetch>) =>
+  fetch(`https://trillion-wl-backend.ent-dx.com${url}`, init)
 
 export const checkWallet = async (props: { address: Address; project_id: number }) => {
   try {
