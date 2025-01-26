@@ -26,7 +26,7 @@ const ConnectModal = ({
   return createPortal(
     <Modal title='Connect Wallet' handleClose={handleClose}>
       <>
-        <div className='modal_connectors'>
+        <div className='AccessControlModal_modal_connectors'>
           {uniqueConnectors.map((connector) => (
             <ModalButton
               key={connector.id}
@@ -48,7 +48,7 @@ const ConnectModal = ({
           ))}
         </div>
         {walletconnectConnector && (
-          <div className='modal_walletconnector w-full flex py-6 border-t border-neutral-400'>
+          <div className='AccessControlModal_modal_walletconnector'>
             <ModalButton
               onClick={handleConnect(walletconnectConnector)}
               iconSrc={walletIcons.connect}

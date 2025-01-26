@@ -2,10 +2,10 @@ import './decorations.css'
 
 const OrDecor = () => {
   return (
-    <div className='orwrapper'>
-      <div className='ordecor' />
+    <div className='AccessControlModal_orwrapper'>
+      <div className='AccessControlModal_ordecor' />
       <div>Or</div>
-      <div className='ordecor' />
+      <div className='AccessControlModal_ordecor' />
     </div>
   )
 }

@@ -32,7 +32,7 @@ interface AccessControlModalProps {
   backUrl?: string
   /** Disable the AccessControlModal if needed*/
   disabled?: boolean
-  //** Passes key-value information when the Sign Up button is clicked */
+  /** Passes key-value information when the Sign Up button is clicked */
   additionalInfo?: Record<string, string>
   /**
    * Used for share button
@@ -91,28 +91,43 @@ function AccessControlModal({
   twitter,
 }: AccessControlModalProps) {
   const [isInWait, setInWait] = useState(false)
-  const [isWhitelisted, setIsWhitelisted] = useState(true)
+  const [isWhitelisted, setIsWhitelisted] = useState(false)
   const [isOpenDapp, setIsOpenDapp] = useState(false)
   const account = useAccount()
 
   useEffect(() => {
     if (!account.address) return
     ;(async () => {
-      const res = await checkWallet({
+      const { status } = await checkWallet({
         project_id: projectId,
         address: account.address as Address,
       })
-      setIsWhitelisted(res)
+
+      if (status === 'waitlist') {
+        setInWait(true)
+        return
+      }
+
+      if (status === 'whitelist') {
+        setIsWhitelisted(true)
+        return
+      }
+
+      if (status === 'unknown') {
+        setInWait(false)
+        setIsWhitelisted(false)
+        return
+      }
     })()
   }, [account.address, projectId])
 
   if (isOpenDapp || disabled) return children
 
   return (
-    <div className='wrapper' id='access_modal_root'>
-      <div className='content'>
+    <div className='AccessControlModal_wrapper' id='access_modal_root'>
+      <div className='AccessControlModal_content'>
         <BackButton backUrl={backUrl}>{backButton}</BackButton>
-        <div className='form'>
+        <div className='AccessControlModal_form'>
           <h1>{title || 'Access Control System'}</h1>
           <ConnectWallet
             isWhitelisted={isWhitelisted}

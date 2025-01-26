@@ -1,4 +1,4 @@
-.signup_form {
+.AccessControlModal_signup_form {
   display: flex;
   padding: 0px 24px;
   flex-direction: column;
@@ -8,7 +8,7 @@
   align-self: stretch;
 }
 
-.input_group {
+.AccessControlModal_input_group {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -17,7 +17,7 @@
   position: relative;
 }
 
-.input_group > h3 {
+.AccessControlModal_input_group > h3 {
   margin: 0;
   color: var(--Primary-100---Light, #eeffe8);
   font-size: 16px;
@@ -27,7 +27,7 @@
   letter-spacing: -0.32px;
 }
 
-.input_group > input {
+.AccessControlModal_input_group > input {
   display: flex;
   align-self: stretch;
   border: none;
@@ -44,11 +44,11 @@
   letter-spacing: -0.28px;
 }
 
-.input_group__input___error {
+.AccessControlModal_input_group__input___error {
   color: #ff7577 !important;
 }
 
-.signup_form_successTexts {
+.AccessControlModal_signup_form_successTexts {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -57,7 +57,7 @@
   align-self: stretch;
 }
 
-.signup_form_successTexts > h4 {
+.AccessControlModal_signup_form_successTexts > h4 {
   color: var(--Primary-100---Light, #eeffe8);
   font-size: 16px;
   font-style: normal;
@@ -67,7 +67,7 @@
   margin: 0;
 }
 
-.signup_form_successTexts > p {
+.AccessControlModal_signup_form_successTexts > p {
   color: rgba(238, 255, 232, 0.75);
   font-size: 16px;
   font-style: normal;
@@ -78,13 +78,13 @@
   margin: 0;
 }
 
-.signup_form_shareon {
+.AccessControlModal_signup_form_shareon {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.errorMessage {
+.AccessControlModal_errorMessage {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -93,7 +93,7 @@
   left: 0;
 }
 
-.errorMessage > p {
+.AccessControlModal_errorMessage > p {
   margin: 0;
   color: #ff7577;
   text-align: center;

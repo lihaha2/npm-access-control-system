@@ -1,4 +1,4 @@
-.content_marquee {
+.AccessControlModal_content_marquee {
   position: relative;
   margin-bottom: 32px;
 
@@ -10,8 +10,8 @@
   letter-spacing: -0.14px;
 }
 
-.content_marquee:before,
-.content_marquee:after {
+.AccessControlModal_content_marquee:before,
+.AccessControlModal_content_marquee:after {
   content: '';
   position: absolute;
   top: 0;
@@ -19,12 +19,12 @@
   height: 100%;
 }
 
-.content_marquee:before {
+.AccessControlModal_content_marquee:before {
   left: calc(100% - 177px);
   background: linear-gradient(270deg, #0f0f0f 10%, rgba(15, 15, 15, 0) 100%);
   z-index: 2;
 }
-.content_marquee:after {
+.AccessControlModal_content_marquee:after {
   right: calc(100% - 177px);
   background: linear-gradient(135deg, #0f0f0f 10%, rgba(15, 15, 15, 0) 100%);
   z-index: 2;

@@ -10,9 +10,9 @@ interface ModalProps {
 
 export const Modal = ({ children, title, handleClose }: ModalProps) => {
   return (
-    <div className='modal' onClick={handleClose}>
-      <div className='modal_content' onClick={(e) => e.stopPropagation()}>
-        <div className='modal_header'>
+    <div className='AccessControlModal_modal' onClick={handleClose}>
+      <div className='AccessControlModal_modal_content' onClick={(e) => e.stopPropagation()}>
+        <div className='AccessControlModal_modal_header'>
           <h2>{title}</h2>
           <button type='button' title='Close modal' onClick={handleClose}>
             <img width='24' height='24' src={CloseIcon} />

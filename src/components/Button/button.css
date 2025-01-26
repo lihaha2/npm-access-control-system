@@ -1,4 +1,4 @@
-.button {
+.AccessControlModal_button {
   display: flex;
   height: 64px;
   padding: 8px 12px;
@@ -22,18 +22,18 @@
   letter-spacing: -0.32px;
 }
 
-.button:disabled {
+.AccessControlModal_button:disabled {
   background: var(--Mono-300, #202020);
   color: var(--Mono-500, #686868);
   cursor: not-allowed;
 }
 
-.button_secondary {
+.AccessControlModal_button_secondary {
   color: var(--Primary-100---Light, #eeffe8);
   background: var(--Primary-1100---Dark, #2b2f29);
 }
 
-.backButton {
+.AccessControlModal_backButton {
   background: none;
   border: none;
   padding: 0;
@@ -47,7 +47,7 @@
   font-family: inherit;
 }
 
-.backButton_content {
+.AccessControlModal_backButton_content {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -62,18 +62,18 @@
   letter-spacing: -0.32px;
 }
 
-.backButton_icon {
+.AccessControlModal_backButton_icon {
   stroke: aliceblue;
 }
 
 @media (max-width: 1024px) {
-  .backButton {
+  .AccessControlModal_backButton {
     margin: 44px 0 0 32px;
   }
 }
 
 @media (max-width: 500px) {
-  .backButton {
+  .AccessControlModal_backButton {
     margin: 44px 0 0 16px;
   }
 }

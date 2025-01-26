@@ -8,7 +8,9 @@ const Marquee = ({ children, projectId }: { children?: ReactNode; projectId: num
   useEffect(() => {
     ;(async () => {
       const res = await getLastWaitlist({ project_id: projectId })
-      const formattedRes = res.map(({ address }) => ` ${address} Signed Up for Whitelist `)
+      const formattedRes = res.map(
+        ({ address }) => `${address} Signed Up for Whitelist\xa0\xa0\xa0\xa0`
+      )
       const duplicateArr = Array(100).fill(formattedRes).flat()
       setWaitlist(duplicateArr)
     })()
@@ -16,12 +18,12 @@ const Marquee = ({ children, projectId }: { children?: ReactNode; projectId: num
 
   return (
     // @ts-ignore
-    <marquee className='content_marquee' scrolldelay='1'>
+    <marquee className='AccessControlModal_content_marquee' scrolldelay='1'>
       {children ||
-        waitList.join(' ').trim() ||
-        `0xr245...m421 Signed Up for Whitelist 0xr245...m421 Signed Up for Whitelist 0xr245...m421
-      Signed Up for Whitelist 0xr245...m421 Signed Up for Whitelist 0xr245...m421 Signed Up for
-      Whitelist 0xr245...m421 Signed Up for Whitelist 0xr245...m421 Signed Up for Whitelist`}
+        waitList ||
+        `0xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421
+      Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for
+      Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist`}
       {/* @ts-ignore */}
     </marquee>
   )

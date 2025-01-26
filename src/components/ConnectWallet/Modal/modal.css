@@ -1,4 +1,4 @@
-.modal_content {
+.AccessControlModal_modal_content {
   padding: 0 24px;
   background-color: #141414;
   outline-style: solid;
@@ -10,7 +10,7 @@
   width: 100%;
 }
 
-.modal_header {
+.AccessControlModal_modal_header {
   padding: 24px 0;
   border-bottom: 1px solid #2b2b2b;
   display: flex;
@@ -18,19 +18,19 @@
   align-items: center;
 }
 
-.modal_header > h2 {
+.AccessControlModal_modal_header > h2 {
   color: #eeffe8;
   margin: 0;
 }
 
-.modal_header > button {
+.AccessControlModal_modal_header > button {
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
 }
 
-.modal {
+.AccessControlModal_modal {
   position: absolute;
   left: 0;
   top: 0;
@@ -45,7 +45,7 @@
 }
 
 @media (min-width: 500px) {
-  .modal_content {
+  .AccessControlModal_modal_content {
     width: 24rem /* 384px */;
     border-radius: 12px;
     outline-width: 1px;
@@ -53,7 +53,7 @@
   }
 }
 
-.modal_button {
+.AccessControlModal_modal_button {
   width: 100%;
   padding: 16px;
   background-color: #141414;
@@ -69,19 +69,19 @@
   border: none;
 }
 
-.modal_button__row {
+.AccessControlModal_modal_button__row {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.modal_button__row > h2 {
+.AccessControlModal_modal_button__row > h2 {
   color: #eeffe8;
   font-size: 14px;
   margin: 0;
 }
 
-.modal_button__row > img {
+.AccessControlModal_modal_button__row > img {
   width: 28px;
   height: 28px;
   border-radius: 2px;
@@ -91,7 +91,7 @@
   align-items: center;
 }
 
-.modal_button__tag {
+.AccessControlModal_modal_button__tag {
   padding: 4px 8px;
   background-color: #3e5037;
   border-radius: 4px;
@@ -100,7 +100,7 @@
   align-items: center;
 }
 
-.modal_button__tag > p {
+.AccessControlModal_modal_button__tag > p {
   margin: 0;
   text-align: center;
   color: #a0ff80;

@@ -17,15 +17,21 @@
 
 ## Installation
 
-`npm i @entangle-labs/access-control-system-react`
+```bash
+npm i @entangle-labs/access-control-system-react
+```
 
 ## Requirments
 
 ### Libs
-  react^18 react-dom^18 viem^2.22.8 wagmi^2.14.7 @tanstack/react-query^5.64.1
+  - `react 18` 
+  - `react-dom 18` 
+  - `viem 2.22.8` 
+  - `wagmi 2.14.7` 
+  - `@tanstack/react-query 5.64.1`
 
 ### Font
-Import font Inter or use custom
+Import font `Inter` or use custom
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,7 +43,7 @@ Import font Inter or use custom
 ```
 
 ### Wrapper
-⚠️ Warning - AccessControlModal should be inside the wagmi provider, tanstack/query-react provider.
+⚠️ Warning - `<AccessControlModal />` should be inside the wagmi provider, tanstack/query-react provider.
 
 ```js
 <WagmiProvider config={config}>
@@ -50,36 +56,17 @@ Import font Inter or use custom
 ## Props
 ```ts
 interface AccessControlModalProps {
-  /** title for the form */
-  title?: ReactNode
-  /** Get projectId from Administrator/Manager of project
-   * @example 12345678
-   */
-  projectId: number
-  /** A children is what you want to wrap inside AccessControlModal (App/Page/Layout/Frame) */
-  children?: ReactNode
-  /** additional JSX component for the registration form. The result of the component is passed to additionalInfo prop */
-  additionalForm?: ReactNode
-  /** JSX component for inserting media files into the right side of the modal */
-  media?: ReactNode
-  /** Custom JSX component for marquee if needed */
-  marquee?: ReactNode
-  /** Custom JSX component for back button */
-  backButton?: ReactNode
-  /** URL for back button */
-  backUrl?: string
-  /** Disable the AccessControlModal if needed*/
-  disabled?: boolean
-  //** Passes key-value information when the Sign Up button is clicked */
-  additionalInfo?: Record<string, string>
-  /**
-   * Used for share button
-   * @example
-   * const uri = encodeURI(
-        `https://x.com/intent/post?text=${twitter.text}&url=${twitter?.url || ''}`
-      )
-   */
-  twitter?: {
+  title?: ReactNode /** title for the form */
+  projectId: number /** Get projectId from Administrator/Manager of project */
+  children?: ReactNode /** A children is what you want to wrap inside AccessControlModal (App/Page/Layout/Frame) */
+  additionalForm?: ReactNode /** additional JSX component for the registration form. The result of the component is passed to additionalInfo prop */
+  media?: ReactNode /** JSX component for inserting media files into the right side of the modal */
+  marquee?: ReactNode /** Custom JSX component for marquee if needed */
+  backButton?: ReactNode /** Custom JSX component for back button */
+  backUrl?: string /** URL for back button */
+  disabled?: boolean /** Disable the AccessControlModal if needed*/
+  additionalInfo?: Record<string, string> /** Passes key-value information when the Sign Up button is clicked */
+  twitter?: { /** Used for share button */
     text: string
     url?: string
   }

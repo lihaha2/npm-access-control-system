@@ -1,4 +1,4 @@
-.card_content_connect {
+.AccessControlModal_card_content_connect {
   padding: 0 24px;
   display: flex;
   justify-content: stretch;
@@ -6,11 +6,11 @@
   gap: 16px;
 }
 
-.card_content__disconnect___button {
+.AccessControlModal_card_content__disconnect___button {
   max-width: 30%;
 }
 
-.modal_connectors {
+.AccessControlModal_modal_connectors {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -18,14 +18,14 @@
   margin: 24px 0;
 }
 
-.modal_walletconnector {
+.AccessControlModal_modal_walletconnector {
   width: 100%;
   padding: 24px 0;
   border-top: 1px solid #2b2b2b;
 }
 
 @media (max-width: 520px) {
-  .card_content__disconnect___button {
+  .AccessControlModal_card_content__disconnect___button {
     max-width: 100%;
   }
 }

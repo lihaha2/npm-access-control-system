@@ -7,7 +7,7 @@ import './signup.css'
 import twitterIcon from '../../assets/twitter.svg'
 import ErrorMessage from './ErrorMessage'
 import { type Address, isAddress } from 'viem'
-import { checkCode, joinWaitlist } from '../../constants/api'
+import { checkCode, checkCodeResStatuses, joinWaitlist } from '../../constants/api'
 
 interface SignUpProps {
   children: ReactNode
@@ -35,11 +35,11 @@ const SignUp = ({
 }: SignUpProps) => {
   const [isSuccess, setIsSuccess] = useState(false)
   const [isWalletError, setIsWalletError] = useState(false)
-  const [isCodeError, setIsCodeError] = useState(false)
+  const [isCodeError, setIsCodeError] = useState('')
   const [wallet, setWallet] = useState('')
   const [promoCode, setPromoCode] = useState('')
   const { address } = account
-  // console.log(projectId)
+
   const handleChangeWallet: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     const val = e.target.value
     setWallet(val)
@@ -50,15 +50,11 @@ const SignUp = ({
     const val = e.target.value
     setIsWalletError(!isAddress(val))
   }
-  const handleBlurPromoCode: React.ChangeEventHandler<HTMLInputElement> = (e) => {
-    const val = e.target.value
-    setIsCodeError(val === 'jopa')
-  }
 
   const handleChangePromoCode: React.ChangeEventHandler<HTMLInputElement> = async (e) => {
     const val = e.target.value
     setPromoCode(val)
-    setIsCodeError(false)
+    setIsCodeError('')
   }
 
   const handleSubmit = async () => {
@@ -78,15 +74,15 @@ const SignUp = ({
 
     try {
       if (promoCode) {
-        const isCodeValid = await checkCode({
+        const statusCode = await checkCode({
           address: account.address as Address,
           access_code: promoCode,
           project_id: projectId,
           additional_info,
         })
-        setIsCodeError(!isCodeValid)
-        setIsWhitelisted(isCodeValid)
-        setIsSuccess(isCodeValid)
+        setIsCodeError(checkCodeResStatuses[statusCode])
+        setIsWhitelisted(statusCode === 1)
+        setIsSuccess(statusCode === 1)
         return
       }
 
@@ -115,9 +111,9 @@ const SignUp = ({
 
   return (
     <Card title={isSuccess ? 'Successfully Signed Up' : 'Sign Up'}>
-      <div className='signup_form'>
+      <div className='AccessControlModal_signup_form'>
         {isSuccess && (
-          <div className='signup_form_successTexts'>
+          <div className='AccessControlModal_signup_form_successTexts'>
             <h4>
               {isWhitelisted ? 'You Granted Access to Beta!' : "You're in the Waiting List"}
             </h4>
@@ -126,7 +122,7 @@ const SignUp = ({
         )}
         {!isSuccess && (
           <>
-            <div className='input_group'>
+            <div className='AccessControlModal_input_group'>
               <h3>Wallet</h3>
               <input
                 id='wallet'
@@ -134,22 +130,23 @@ const SignUp = ({
                 onChange={handleChangeWallet}
                 onBlur={handleBlurWallet}
                 placeholder='Paste your EVM wallet address here'
-                className={isWalletError ? 'input_group__input___error' : ''}
+                className={
+                  isWalletError ? 'AccessControlModal_input_group__input___error' : ''
+                }
               />
               {isWalletError && <ErrorMessage>Invalid EVM wallet address</ErrorMessage>}
             </div>
             {children}
-            <div className='input_group'>
+            <div className='AccessControlModal_input_group'>
               <h3>Access Code</h3>
               <input
                 id='code'
                 value={promoCode}
                 onChange={handleChangePromoCode}
-                onBlur={handleBlurPromoCode}
                 placeholder='Paste access code if you have one'
-                className={isCodeError ? 'input_group__input___error' : ''}
+                className={isCodeError ? 'AccessControlModal_input_group__input___error' : ''}
               />
-              {isCodeError && <ErrorMessage>This access code doesn't exists</ErrorMessage>}
+              {isCodeError && <ErrorMessage>{isCodeError}</ErrorMessage>}
             </div>
           </>
         )}
@@ -158,7 +155,7 @@ const SignUp = ({
           disabled={isSuccess ? isSuccess && !twitter : !wallet || isWalletError}
         >
           {isSuccess && twitter ? (
-            <span className='signup_form_shareon'>
+            <span className='AccessControlModal_signup_form_shareon'>
               Share on <img src={twitterIcon} width={16} height={16} />
             </span>
           ) : isSuccess ? (

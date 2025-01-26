@@ -81,15 +81,15 @@ const ConnectWallet = ({
     <>
       <Card {...cardProps}>
         {!address && (
-          <div className='card_content_connect'>
+          <div className='AccessControlModal_card_content_connect'>
             <Button onClick={handleClick}>Yes, Connect Wallet</Button>
           </div>
         )}
         {address && (isWhitelisted || isInWait) && (
-          <div className='card_content_connect'>
+          <div className='AccessControlModal_card_content_connect'>
             <Button
               secondary
-              className='card_content__disconnect___button'
+              className='AccessControlModal_card_content__disconnect___button'
               onClick={handleDisconnect}
             >
               Disconnect
@@ -100,7 +100,7 @@ const ConnectWallet = ({
           </div>
         )}
         {address && !isWhitelisted && !isInWait && (
-          <div className='card_content_connect'>
+          <div className='AccessControlModal_card_content_connect'>
             <Button secondary onClick={handleClick}>
               Try Another Wallet
             </Button>

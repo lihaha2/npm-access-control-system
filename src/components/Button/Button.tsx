@@ -10,7 +10,7 @@ const Button = ({
 > & { secondary?: boolean }) => {
   return (
     <button
-      className={`button ${secondary ? 'button_secondary' : ''} ${className}`}
+      className={`AccessControlModal_button ${secondary ? 'AccessControlModal_button_secondary' : ''} ${className}`}
       {...props}
     />
   )
