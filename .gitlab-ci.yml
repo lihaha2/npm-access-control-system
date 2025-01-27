@@ -10,7 +10,7 @@ test_release:
   only:
     - test-cicd
   before_script:
-  - git remote set-url origin https://oauth2:${OAUTH_KEY}@gitlab.ent-dx.com/entangle/whitelist/front-npm.git
+    - git remote set-url origin https://oauth2:${OAUTH_KEY}@gitlab.ent-dx.com/entangle/whitelist/front-npm.git
     - npm config set //registry.npmjs.org/:_authToken ${NPM_TOKEN}
   tags:
     - linux
