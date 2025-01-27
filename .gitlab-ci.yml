@@ -10,3 +10,5 @@ test_release:
     - test-cicd
   before_script:
     - npm config set //registry.npmjs.org/:_authToken ${NPM_TOKEN}
+  tags:
+    - linux
