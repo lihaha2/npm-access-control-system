@@ -5,7 +5,7 @@ release:
   image: node:latest
   script:
     - npm install
-    - npm ci
+    - npm run build
     - npx semantic-release
   only:
     - test-cicd
@@ -15,4 +15,3 @@ release:
   tags:
     - linux
   when: manual
-  
