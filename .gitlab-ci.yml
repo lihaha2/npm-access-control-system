@@ -1,6 +1,6 @@
 stages:
   - release
-test_release:
+release:
   stage: release
   image: node:latest
   script:
@@ -14,3 +14,4 @@ test_release:
     - npm config set //registry.npmjs.org/:_authToken ${NPM_TOKEN}
   tags:
     - linux
+  when: manual
