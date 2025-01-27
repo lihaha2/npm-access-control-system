@@ -1,4 +1,6 @@
-release:
+stages:
+  - release
+test_release:
   stage: release
   image: node:latest
   script:
