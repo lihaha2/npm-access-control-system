@@ -1,0 +1,10 @@
+release:
+  stage: release
+  image: node:latest
+  script:
+    - npm ci
+    - npx semantic-release
+  only:
+    - master
+  before_script:
+    - npm config set //registry.npmjs.org/:_authToken ${NPM_TOKEN}
