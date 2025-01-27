@@ -4,6 +4,7 @@ test_release:
   stage: release
   image: node:latest
   script:
+    - npm install
     - npm ci
     - npx semantic-release
   only:
