@@ -14,6 +14,7 @@
     - [Wrapper](#wrapper)
 - [Props](#props)
 - [Example](#example)
+- [Contributing](#contributing)
 
 ## Installation
 
@@ -146,3 +147,24 @@ const App = () => {
 
 export default App
 ```
+
+## Contributing
+
+### Commit Message Convention 
+This convention involves a structure that begins with a commit type, followed by an optional scope modifier, a message, and a body or footer for additional information. The main components are:
+
+#### Type: Indicates the type of change the commit contains:
+- `feat`: New functionality for the user (minor version bump <code>0.<span style='color:lightgreen;'>1</span>.0</code>).
+- `fix`: Bug fix for user (patch version bump <code>0.0.<span style='color:lightgreen;'>1</span></code>).
+- `docs`: Changes in documentation.
+- `style`: Changes that do not affect the meaning of the code (formatting, missing semicolons, etc.).
+- `refactor`: A code change that does not fix a bug or add functionality.
+- `perf`: Code changes that improve performance.
+- `test`: Adding missing tests or correcting existing tests.
+- `chore`: Routine tasks, configuration changes, etc. (do not change source or test code).
+
+### Example
+- `feat(authentication): add 'remember me' button`
+- `fix(release): handle exceptions in release process`
+- `docs(readme): update install instructions`
+- `refactor(core): improve caching logic for performance`
