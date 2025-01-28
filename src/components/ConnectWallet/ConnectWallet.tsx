@@ -69,7 +69,6 @@ const ConnectWallet = ({
     if (address && !isWhitelisted)
       return {
         title: "Sorry, you're not in whitelist",
-        icon: partyIcon,
       }
 
     return {

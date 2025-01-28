@@ -75,7 +75,7 @@ const SignUp = ({
     try {
       if (promoCode) {
         const statusCode = await checkCode({
-          address: account.address as Address,
+          address: wallet as Address,
           access_code: promoCode,
           project_id: projectId,
           additional_info,
@@ -87,7 +87,7 @@ const SignUp = ({
       }
 
       const isWaitlisted = await joinWaitlist({
-        address: account.address as Address,
+        address: wallet as Address,
         project_id: projectId,
         additional_info,
       })

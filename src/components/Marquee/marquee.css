@@ -1,6 +1,6 @@
 .AccessControlModal_content_marquee {
   position: relative;
-  margin-bottom: 32px;
+  padding-bottom: 32px;
 
   color: rgba(238, 255, 232, 0.75);
   font-size: 14px;
@@ -28,4 +28,10 @@
   right: calc(100% - 177px);
   background: linear-gradient(135deg, #0f0f0f 10%, rgba(15, 15, 15, 0) 100%);
   z-index: 2;
+}
+
+@media (max-width: 1500px) {
+  .AccessControlModal_content_marquee {
+    padding-bottom: 56px;
+  }
 }

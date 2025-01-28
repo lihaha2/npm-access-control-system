@@ -96,8 +96,14 @@ function AccessControlModal({
   const account = useAccount()
 
   useEffect(() => {
-    if (!account.address) return
-    ;(async () => {
+    if (!account.address) {
+      setInWait(false)
+      setIsWhitelisted(false)
+      setIsOpenDapp(false)
+      return
+    }
+
+    const handleCheckWallet = async () => {
       const { status } = await checkWallet({
         project_id: projectId,
         address: account.address as Address,
@@ -118,7 +124,9 @@ function AccessControlModal({
         setIsWhitelisted(false)
         return
       }
-    })()
+    }
+
+    handleCheckWallet()
   }, [account.address, projectId])
 
   if (isOpenDapp || disabled) return children

@@ -7,7 +7,7 @@ import trustIcon from '../assets/wallets/trust.png'
 import phantomIcon from '../assets/wallets/phantom.png'
 import undefinedIcon from '../assets/wallets/undefined.png'
 
-const walletIcons = {
+export const walletIcons = {
   metamask: metamaskIcon,
   phantom: phantomIcon,
   trust: trustIcon,
@@ -26,5 +26,3 @@ export const walletLinks: Record<string, string> = {
   trust: 'https://trustwallet.com/',
   coinbase: 'https://www.coinbase.com/wallet',
 }
-
-export { walletIcons }

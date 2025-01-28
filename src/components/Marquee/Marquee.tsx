@@ -19,9 +19,9 @@ const Marquee = ({ children, projectId }: { children?: ReactNode; projectId: num
   return (
     // @ts-ignore
     <marquee className='AccessControlModal_content_marquee' scrolldelay='1'>
-      {children ||
-        waitList ||
-        `0xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421
+      {children || waitList.length
+        ? waitList
+        : `0xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421
       Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for
       Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist\xa0\xa0\xa0\xa00xr245...m421 Signed Up for Whitelist`}
       {/* @ts-ignore */}

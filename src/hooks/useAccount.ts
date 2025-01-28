@@ -6,29 +6,56 @@ import {
   useConnect,
   useConnectorClient,
 } from 'wagmi'
-import type { Address } from 'viem'
+import { verifyMessage, type Address } from 'viem'
 import { walletLinks } from '../constants/wallets'
 import { signMessage } from 'viem/actions'
+import { localKey } from '../constants/keys'
 
 const useAccount = () => {
   const [isSigned, setIsSigned] = useState<boolean>(false)
   const [address, setAddress] = useState<Address | undefined>(undefined)
   const { address: wagmiAddress, connector } = useWagmiAccount()
   const { data: client } = useConnectorClient()
-  const { disconnect } = useDisconnect()
+  const { disconnect: wagmiDisconnect } = useDisconnect()
+
+  const disconnect = (variables?: { connector?: Connector } | undefined) => {
+    wagmiDisconnect(variables, {
+      onSuccess: () => {
+        setIsSigned(false)
+        localStorage.removeItem(localKey)
+      },
+    })
+  }
 
   useEffect(() => {
-    if (address && wagmiAddress !== address) {
-      disconnect()
-      setIsSigned(false)
-      return
-    }
+    const onLoadVerify = async () => {
+      try {
+        const signature = localStorage.getItem(localKey)
 
-    if (wagmiAddress !== address) {
-      setIsSigned(false)
-      return
+        if (!signature || !wagmiAddress) {
+          return
+        }
+
+        const verified = await verifyMessage({
+          address: wagmiAddress,
+          message: `I confirm that I am the owner of the wallet: \n${wagmiAddress}`,
+          signature: signature as Address,
+        })
+
+        if (!verified) {
+          disconnect()
+          return
+        }
+
+        setIsSigned(true)
+      } catch (error) {
+        console.log(error)
+        disconnect()
+      }
     }
-  }, [address, disconnect, wagmiAddress])
+    onLoadVerify()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [address, wagmiAddress])
 
   const { connect: wagmiConnect, connectors, isSuccess, reset } = useConnect()
 
@@ -42,9 +69,12 @@ const useAccount = () => {
         account: client.account,
         message: `I confirm that I am the owner of the wallet: \n${wagmiAddress}`,
       })
-      console.log({ signature })
+
+      localStorage.setItem(localKey, signature)
+
       if (!signature) {
         disconnect()
+        return
       }
       setIsSigned(true)
     } catch (_error) {
