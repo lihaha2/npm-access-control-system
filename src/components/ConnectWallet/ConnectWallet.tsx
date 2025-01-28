@@ -62,7 +62,7 @@ const ConnectWallet = ({
 
     if (address && !isWhitelisted && isInWait)
       return {
-        title: 'You Will Grant Access Soon',
+        title: 'Access Will Be Granted Soon',
         icon: partyIcon,
       }
 
