@@ -4,6 +4,7 @@ import ModalButton from './ModalButton'
 import { walletIcons } from '../../../constants/wallets'
 import useAccount from '../../../hooks/useAccount'
 import type { Connector } from '@wagmi/core'
+import useConnectors from '../../../hooks/useConnectors'
 
 const ConnectModal = ({
   isOpen,
@@ -14,7 +15,8 @@ const ConnectModal = ({
   account: ReturnType<typeof useAccount>
   setIsOpen: (isOpen: boolean) => void
 }) => {
-  const { uniqueConnectors, walletconnectConnector, connect } = account
+  const { uniqueConnectors, walletconnectConnector } = useConnectors()
+  const { connect } = account
   if (!isOpen) return null
 
   const handleClose = () => setIsOpen(false)

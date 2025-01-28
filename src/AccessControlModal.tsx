@@ -7,8 +7,6 @@ import OrDecor from './components/Decorations/OrDecor'
 import BackButton from './components/Button/BackButton'
 import Marquee from './components/Marquee/Marquee'
 import useAccount from './hooks/useAccount'
-import { checkWallet } from './constants/api'
-import type { Address } from 'viem/accounts'
 import './index.css'
 
 interface AccessControlModalProps {
@@ -93,41 +91,20 @@ function AccessControlModal({
   const [isInWait, setInWait] = useState(false)
   const [isWhitelisted, setIsWhitelisted] = useState(false)
   const [isOpenDapp, setIsOpenDapp] = useState(false)
-  const account = useAccount()
+  const account = useAccount(projectId)
 
   useEffect(() => {
-    if (!account.address) {
+    const accountStatus = account.accountStatus
+
+    if (!accountStatus || accountStatus === 'unknown') {
       setInWait(false)
       setIsWhitelisted(false)
       setIsOpenDapp(false)
       return
     }
-
-    const handleCheckWallet = async () => {
-      const { status } = await checkWallet({
-        project_id: projectId,
-        address: account.address as Address,
-      })
-
-      if (status === 'waitlist') {
-        setInWait(true)
-        return
-      }
-
-      if (status === 'whitelist') {
-        setIsWhitelisted(true)
-        return
-      }
-
-      if (status === 'unknown') {
-        setInWait(false)
-        setIsWhitelisted(false)
-        return
-      }
-    }
-
-    handleCheckWallet()
-  }, [account.address, projectId])
+    if (accountStatus === 'waitlist') return setInWait(true)
+    if (accountStatus === 'whitelist') return setIsWhitelisted(true)
+  }, [account.accountStatus])
 
   if (isOpenDapp || disabled) return children
 

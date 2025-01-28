@@ -12,7 +12,11 @@ export interface CheckWalletResult {
 export const api = (...[url, init]: Parameters<typeof fetch>) =>
   fetch(`https://trillion-wl-backend.ent-dx.com${url}`, init)
 
-export const checkWallet = async (props: { address: Address; project_id: number }) => {
+export const checkWallet = async (props: {
+  address: Address
+  project_id: number
+  signature: string
+}) => {
   try {
     const res = await api('/wl/api/checkWallet', {
       method: 'POST',

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { Connector } from 'wagmi'
 import {
   useAccount as useWagmiAccount,
@@ -6,89 +6,36 @@ import {
   useConnect,
   useConnectorClient,
 } from 'wagmi'
-import { verifyMessage, type Address } from 'viem'
+import type { Address } from 'viem'
 import { walletLinks } from '../constants/wallets'
 import { signMessage } from 'viem/actions'
 import { localKey } from '../constants/keys'
+import { checkWallet, type CheckWalletResult } from '../constants/api'
 
-const useAccount = () => {
+const useAccount = (project_id: number) => {
+  const [accountStatus, setAccountStatus] = useState<CheckWalletResult['status'] | undefined>(
+    undefined
+  )
   const [isSigned, setIsSigned] = useState<boolean>(false)
   const [address, setAddress] = useState<Address | undefined>(undefined)
   const { address: wagmiAddress, connector } = useWagmiAccount()
   const { data: client } = useConnectorClient()
   const { disconnect: wagmiDisconnect } = useDisconnect()
+  const { isSuccess, connect: wagmiConnect, reset } = useConnect()
 
-  const disconnect = (variables?: { connector?: Connector } | undefined) => {
-    wagmiDisconnect(variables, {
-      onSuccess: () => {
-        setIsSigned(false)
-        localStorage.removeItem(localKey)
-      },
-    })
-  }
-
-  useEffect(() => {
-    const onLoadVerify = async () => {
-      try {
-        const signature = localStorage.getItem(localKey)
-
-        if (!signature || !wagmiAddress) {
-          return
-        }
-
-        const verified = await verifyMessage({
-          address: wagmiAddress,
-          message: `I confirm that I am the owner of the wallet: \n${wagmiAddress}`,
-          signature: signature as Address,
-        })
-
-        if (!verified) {
-          disconnect()
-          return
-        }
-
-        setIsSigned(true)
-      } catch (error) {
-        console.log(error)
-        disconnect()
-      }
-    }
-    onLoadVerify()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [address, wagmiAddress])
-
-  const { connect: wagmiConnect, connectors, isSuccess, reset } = useConnect()
-
-  const handleSign = async () => {
-    reset()
-    if (!client) {
-      return disconnect()
-    }
-    try {
-      const signature = await signMessage(client, {
-        account: client.account,
-        message: `I confirm that I am the owner of the wallet: \n${wagmiAddress}`,
+  const disconnect = useCallback(
+    (variables?: { connector?: Connector } | undefined) => {
+      wagmiDisconnect(variables, {
+        onSuccess: () => {
+          setAddress(undefined)
+          setIsSigned(false)
+          setAccountStatus(undefined)
+          localStorage.removeItem(localKey)
+        },
       })
-
-      localStorage.setItem(localKey, signature)
-
-      if (!signature) {
-        disconnect()
-        return
-      }
-      setIsSigned(true)
-    } catch (_error) {
-      disconnect()
-    }
-  }
-
-  useEffect(() => {
-    if (!client || !isSuccess) {
-      return
-    }
-    handleSign()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [client, isSuccess])
+    },
+    [wagmiDisconnect]
+  )
 
   const connect = useCallback(
     async (connector: Connector) => {
@@ -121,51 +68,80 @@ const useAccount = () => {
     [wagmiConnect]
   )
 
+  // after connect
   useEffect(() => {
-    if (!wagmiAddress || !isSigned) {
-      return setAddress(undefined)
+    if (!client || !isSuccess) {
+      return
     }
-    setAddress(wagmiAddress)
-  }, [wagmiAddress, isSigned])
+    const handleSign = async () => {
+      reset()
+      if (!client) {
+        return disconnect()
+      }
+      try {
+        const signature = await signMessage(client, {
+          account: client.account,
+          message: `I confirm that I am the owner of the wallet: \n${wagmiAddress}`,
+        })
 
-  const { uniqueConnectors, walletconnectConnector } = useMemo(() => {
-    const uniqueConnectors = [
-      ...new Map(
-        connectors.map((connector) => [
-          connector.name.toLowerCase().replaceAll('wallet', '').trim(),
-          connector,
-        ])
-      ).values(),
-    ]
-      .filter(({ name }) => name.toLowerCase() !== 'walletconnect')
-      .sort((a, b) => {
-        if (!a?.icon && !b?.icon) {
-          return 0
-        }
-        if (a?.icon) {
-          return -1
-        }
-        if (b?.icon) {
-          return 1
-        }
+        localStorage.setItem(localKey, signature)
 
-        return 0
+        if (!signature) {
+          disconnect()
+          return
+        }
+        setAddress(wagmiAddress)
+        setIsSigned(true)
+      } catch (_error) {
+        disconnect()
+      }
+    }
+    handleSign()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [client, isSuccess])
+
+  // on wallet change
+  useEffect(() => {
+    if (address && wagmiAddress !== address) disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wagmiAddress, address])
+
+  useEffect(() => {
+    const signature = localStorage.getItem(localKey)
+
+    if (signature && wagmiAddress) {
+      setIsSigned(true)
+    }
+  }, [wagmiAddress])
+
+  // if isSigned - true
+  useEffect(() => {
+    if (!isSigned || !wagmiAddress) return
+
+    const handleCheckWallet = async () => {
+      const signature = localStorage.getItem(localKey)
+
+      const { status } = await checkWallet({
+        project_id,
+        address: wagmiAddress as Address,
+        signature: signature as Address,
       })
-    const walletconnectConnector = connectors.find(
-      ({ name }) => name.toLowerCase() === 'walletconnect'
-    )
 
-    return { uniqueConnectors, walletconnectConnector }
-  }, [connectors])
+      setAccountStatus(status)
+      setAddress(wagmiAddress)
+    }
+
+    handleCheckWallet()
+  }, [isSigned, project_id, wagmiAddress])
 
   return {
+    accountStatus,
     address,
+    wagmiAddress,
     connector,
-    connectors: { ...uniqueConnectors, walletconnectConnector },
-    uniqueConnectors,
-    walletconnectConnector,
     disconnect,
     connect,
+    setAddress,
   }
 }
 
