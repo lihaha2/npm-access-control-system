@@ -1,3 +1,10 @@
+# [1.2.0](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.1.0...v1.2.0) (2025-01-28)
+
+
+### Features
+
+* **disconnect:** disconnect from the dapp if disconnect the wallet ([7acec3a](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/7acec3a78c490186aa1a2283e2382e7b5d453c61))
+
 # [1.1.0](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.0.0...v1.1.0) (2025-01-27)
 
 
