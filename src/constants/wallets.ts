@@ -1,21 +1,14 @@
-import metamaskIcon from '../assets/wallets/metamask.png'
-import coinbaseIcon from '../assets/wallets/coinbase.png'
-import connectIcon from '../assets/wallets/connect.png'
-import rainbowIcon from '../assets/wallets/rainbow.png'
-import rabbyIcon from '../assets/wallets/rabby.png'
-import trustIcon from '../assets/wallets/trust.png'
-import phantomIcon from '../assets/wallets/phantom.png'
-import undefinedIcon from '../assets/wallets/undefined.png'
+import { baseIconPath } from './keys'
 
 export const walletIcons = {
-  metamask: metamaskIcon,
-  phantom: phantomIcon,
-  trust: trustIcon,
-  rainbow: rainbowIcon,
-  coinbase: coinbaseIcon,
-  rabby: rabbyIcon,
-  connect: connectIcon,
-  undefined: undefinedIcon,
+  metamask: `${baseIconPath}/wallets/metamask.png`,
+  phantom: `${baseIconPath}/wallets/phantom.png`,
+  trust: `${baseIconPath}/wallets/trust.png`,
+  rainbow: `${baseIconPath}/wallets/rainbow.png`,
+  coinbase: `${baseIconPath}/wallets/coinbase.png`,
+  rabby: `${baseIconPath}/wallets/rabby.png`,
+  connect: `${baseIconPath}/wallets/connect.png`,
+  undefined: `${baseIconPath}/wallets/undefined.png`,
 } as const
 
 export const walletLinks: Record<string, string> = {
