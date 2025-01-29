@@ -1,3 +1,10 @@
+# [1.3.0](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.2.0...v1.3.0) (2025-01-29)
+
+
+### Features
+
+* **release:** added customization of all texts in the package, ([e3e006f](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/e3e006fe302f35572b4785323a479ca3a9443c1b))
+
 # [1.2.0](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.1.0...v1.2.0) (2025-01-28)
 
 
