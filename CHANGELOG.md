@@ -1,3 +1,10 @@
+## [1.3.1](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.3.0...v1.3.1) (2025-01-29)
+
+
+### Bug Fixes
+
+* **release:** loading marquee ([4e2f9d1](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/4e2f9d1ddf8a4363177fb884724169168a71e37d))
+
 # [1.3.0](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.2.0...v1.3.0) (2025-01-29)
 
 
