@@ -20,7 +20,7 @@ const Marquee = ({ children, projectId }: { children?: ReactNode; projectId: num
   return (
     // @ts-ignore
     <marquee className='AccessControlModal_content_marquee' scrolldelay='1'>
-      {children || waitList.length ? waitList : ''}
+      {children || waitList.length ? waitList : ' '}
       {/* @ts-ignore */}
     </marquee>
   )
