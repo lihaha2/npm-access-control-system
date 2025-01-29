@@ -8,6 +8,7 @@ import twitterIcon from '../../assets/twitter.svg'
 import ErrorMessage from './ErrorMessage'
 import { type Address, isAddress } from 'viem'
 import { checkCode, checkCodeResStatuses, joinWaitlist } from '../../constants/api'
+import { accessControlTexts } from '../../constants/texts'
 
 interface SignUpProps {
   children: ReactNode
@@ -110,40 +111,54 @@ const SignUp = ({
   }, [address])
 
   return (
-    <Card title={isSuccess ? 'Successfully Signed Up' : 'Sign Up'}>
+    <Card
+      title={
+        isSuccess
+          ? accessControlTexts.signUp.title.signed
+          : accessControlTexts.signUp.title.initial
+      }
+    >
       <div className='AccessControlModal_signup_form'>
         {isSuccess && (
           <div className='AccessControlModal_signup_form_successTexts'>
             <h4>
-              {isWhitelisted ? 'You Granted Access to Beta!' : "You're in the Waiting List"}
+              {isWhitelisted
+                ? accessControlTexts.signUp.successTexts.whitelist.title
+                : accessControlTexts.signUp.successTexts.waitlist.title}
             </h4>
-            <p>Some text about immediate access because access code.</p>
+            <p>
+              {isWhitelisted
+                ? accessControlTexts.signUp.successTexts.whitelist.text
+                : accessControlTexts.signUp.successTexts.waitlist.text}
+            </p>
           </div>
         )}
         {!isSuccess && (
           <>
             <div className='AccessControlModal_input_group'>
-              <h3>Wallet</h3>
+              <h3>{accessControlTexts.signUp.walletInput.label}</h3>
               <input
                 id='wallet'
                 value={wallet}
                 onChange={handleChangeWallet}
                 onBlur={handleBlurWallet}
-                placeholder='Paste your EVM wallet address here'
+                placeholder={accessControlTexts.signUp.walletInput.placeholder}
                 className={
                   isWalletError ? 'AccessControlModal_input_group__input___error' : ''
                 }
               />
-              {isWalletError && <ErrorMessage>Invalid EVM wallet address</ErrorMessage>}
+              {isWalletError && (
+                <ErrorMessage>{accessControlTexts.errors.walletError}</ErrorMessage>
+              )}
             </div>
             {children}
             <div className='AccessControlModal_input_group'>
-              <h3>Access Code</h3>
+              <h3>{accessControlTexts.signUp.codeInput.label}</h3>
               <input
                 id='code'
                 value={promoCode}
                 onChange={handleChangePromoCode}
-                placeholder='Paste access code if you have one'
+                placeholder={accessControlTexts.signUp.codeInput.placeholder}
                 className={isCodeError ? 'AccessControlModal_input_group__input___error' : ''}
               />
               {isCodeError && <ErrorMessage>{isCodeError}</ErrorMessage>}
@@ -156,12 +171,13 @@ const SignUp = ({
         >
           {isSuccess && twitter ? (
             <span className='AccessControlModal_signup_form_shareon'>
-              Share on <img src={twitterIcon} width={16} height={16} />
+              {accessControlTexts.signUp.button.twitter}{' '}
+              <img src={twitterIcon} width={16} height={16} />
             </span>
           ) : isSuccess ? (
-            'Signed Up'
+            accessControlTexts.signUp.button.signed
           ) : (
-            'Fill the form to Sign Up'
+            accessControlTexts.signUp.button.initial
           )}
         </Button>
       </div>

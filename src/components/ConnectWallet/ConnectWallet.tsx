@@ -5,6 +5,7 @@ import './connectwallet.css'
 import type useAccount from '../../hooks/useAccount'
 import partyIcon from '../../assets/party.svg'
 import ConnectModal from './Modal'
+import { accessControlTexts } from '../../constants/texts'
 
 const ConnectWallet = ({
   isWhitelisted,
@@ -51,24 +52,24 @@ const ConnectWallet = ({
   const cardProps = useMemo(() => {
     if (!address)
       return {
-        title: 'Are you whitelisted?',
+        title: accessControlTexts.connectWallet.title.initial,
       }
 
     if (address && isWhitelisted)
       return {
-        title: "Congratulations, you're whitelisted!",
+        title: accessControlTexts.connectWallet.title.whitelist,
         icon: partyIcon,
       }
 
     if (address && !isWhitelisted && isInWait)
       return {
-        title: 'Access Will Be Granted Soon',
+        title: accessControlTexts.connectWallet.title.waitlist,
         icon: partyIcon,
       }
 
     if (address && !isWhitelisted)
       return {
-        title: "Sorry, you're not in whitelist",
+        title: accessControlTexts.connectWallet.title.unknown,
       }
 
     return {
@@ -81,7 +82,9 @@ const ConnectWallet = ({
       <Card {...cardProps}>
         {!address && (
           <div className='AccessControlModal_card_content_connect'>
-            <Button onClick={handleClick}>Yes, Connect Wallet</Button>
+            <Button onClick={handleClick}>
+              {accessControlTexts.connectWallet.button.initial}
+            </Button>
           </div>
         )}
         {address && (isWhitelisted || isInWait) && (
@@ -91,17 +94,17 @@ const ConnectWallet = ({
               className='AccessControlModal_card_content__disconnect___button'
               onClick={handleDisconnect}
             >
-              Disconnect
+              {accessControlTexts.connectWallet.secondaryButton}
             </Button>
             <Button disabled={!isWhitelisted} onClick={handleClick}>
-              Open dApp
+              {accessControlTexts.connectWallet.button.whitelist}
             </Button>
           </div>
         )}
         {address && !isWhitelisted && !isInWait && (
           <div className='AccessControlModal_card_content_connect'>
             <Button secondary onClick={handleClick}>
-              Try Another Wallet
+              {accessControlTexts.connectWallet.button.unknown}
             </Button>
           </div>
         )}

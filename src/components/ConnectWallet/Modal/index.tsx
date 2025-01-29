@@ -5,6 +5,7 @@ import { walletIcons } from '../../../constants/wallets'
 import useAccount from '../../../hooks/useAccount'
 import type { Connector } from '@wagmi/core'
 import useConnectors from '../../../hooks/useConnectors'
+import { accessControlTexts } from '../../../constants/texts'
 
 const ConnectModal = ({
   isOpen,
@@ -26,7 +27,7 @@ const ConnectModal = ({
   }
 
   return createPortal(
-    <Modal title='Connect Wallet' handleClose={handleClose}>
+    <Modal title={accessControlTexts.connectModal.title} handleClose={handleClose}>
       <>
         <div className='AccessControlModal_modal_connectors'>
           {uniqueConnectors.map((connector) => (
@@ -43,7 +44,9 @@ const ConnectModal = ({
                 ] ||
                 walletIcons.undefined
               }
-              tag={connector?.icon ? 'Installed' : undefined}
+              tag={
+                connector?.icon ? accessControlTexts.connectModal.tags.installed : undefined
+              }
             >
               {connector.name}
             </ModalButton>
@@ -54,7 +57,7 @@ const ConnectModal = ({
             <ModalButton
               onClick={handleConnect(walletconnectConnector)}
               iconSrc={walletIcons.connect}
-              tag='QR Code'
+              tag={accessControlTexts.connectModal.tags.qrcode}
             >
               {walletconnectConnector?.name}
             </ModalButton>
