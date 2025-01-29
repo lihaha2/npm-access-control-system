@@ -1,3 +1,10 @@
+# [1.4.0](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.3.1...v1.4.0) (2025-01-29)
+
+
+### Features
+
+* **images:** wallet icons have been moved to the сdn server ([b16895f](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/b16895fe95b9b56e8f2f379d6b00ecbf3bf98434))
+
 ## [1.3.1](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.3.0...v1.3.1) (2025-01-29)
 
 
