@@ -1,3 +1,10 @@
+## [1.4.2](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.1...v1.4.2) (2025-01-30)
+
+
+### Bug Fixes
+
+* **refactor:** reduce the bundle's size; move the texts obj to root ([a7f3a24](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/a7f3a2458a9ff4536792b402b2c244c0a8d75393))
+
 ## [1.4.1](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.0...v1.4.1) (2025-01-30)
 
 
