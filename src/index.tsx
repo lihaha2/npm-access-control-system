@@ -8,7 +8,7 @@ import BackButton from './components/Button/BackButton'
 import Marquee from './components/Marquee/Marquee'
 import useAccount from './hooks/useAccount'
 import './index.css'
-import { accessControlTexts } from './constants/texts'
+import { accessControlTexts } from './texts'
 
 interface AccessControlModalProps {
   /** title for the form
@@ -146,6 +146,6 @@ function AccessControlModal({
   )
 }
 
-export { accessControlTexts } from './constants/texts'
+export { accessControlTexts }
 
 export default AccessControlModal

@@ -5,7 +5,7 @@ import { walletIcons } from '../../../constants/wallets'
 import useAccount from '../../../hooks/useAccount'
 import type { Connector } from '@wagmi/core'
 import useConnectors from '../../../hooks/useConnectors'
-import { accessControlTexts } from '../../../constants/texts'
+import { accessControlTexts } from '../../../texts'
 
 const ConnectModal = ({
   isOpen,

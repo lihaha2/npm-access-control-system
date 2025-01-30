@@ -1,4 +1,4 @@
-import { accessControlTexts } from '../../constants/texts'
+import { accessControlTexts } from '../../texts'
 import './decorations.css'
 
 const OrDecor = () => {

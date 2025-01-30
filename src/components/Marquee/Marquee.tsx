@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { getLastWaitlist } from '../../constants/api'
-import { accessControlTexts } from '../../constants/texts'
+import { accessControlTexts } from '../../texts'
 import './marquee.css'
 
 const Marquee = ({ children, projectId }: { children?: ReactNode; projectId: number }) => {

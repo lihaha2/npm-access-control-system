@@ -8,7 +8,7 @@ import twitterIcon from '../../assets/twitter.svg'
 import ErrorMessage from './ErrorMessage'
 import { type Address, isAddress } from 'viem'
 import { checkCode, checkCodeResStatuses, joinWaitlist } from '../../constants/api'
-import { accessControlTexts } from '../../constants/texts'
+import { accessControlTexts } from '../../texts'
 
 interface SignUpProps {
   children: ReactNode
