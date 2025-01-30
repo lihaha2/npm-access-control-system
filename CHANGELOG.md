@@ -1,3 +1,10 @@
+## [1.4.1](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.0...v1.4.1) (2025-01-30)
+
+
+### Bug Fixes
+
+* **layout:** fix for the classnames ([aeadf63](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/aeadf6341c5e97f9e7289bfe79541a3a84862ffa))
+
 # [1.4.0](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.3.1...v1.4.0) (2025-01-29)
 
 
