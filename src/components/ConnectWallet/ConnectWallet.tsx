@@ -80,34 +80,32 @@ const ConnectWallet = ({
   return (
     <>
       <Card {...cardProps}>
-        {!address && (
-          <div className='AccessControlModal_card_content_connect'>
+        <div className='AccessControlModal_card_content_connect'>
+          {!address && (
             <Button onClick={handleClick}>
               {accessControlTexts.connectWallet.button.initial}
             </Button>
-          </div>
-        )}
-        {address && (isWhitelisted || isInWait) && (
-          <div className='AccessControlModal_card_content_connect'>
-            <Button
-              secondary
-              className='AccessControlModal_card_content__disconnect___button'
-              onClick={handleDisconnect}
-            >
-              {accessControlTexts.connectWallet.secondaryButton}
-            </Button>
-            <Button disabled={!isWhitelisted} onClick={handleClick}>
-              {accessControlTexts.connectWallet.button.whitelist}
-            </Button>
-          </div>
-        )}
-        {address && !isWhitelisted && !isInWait && (
-          <div className='AccessControlModal_card_content_connect'>
+          )}
+          {address && (isWhitelisted || isInWait) && (
+            <>
+              <Button
+                secondary
+                className='AccessControlModal_card_content__disconnect___button'
+                onClick={handleDisconnect}
+              >
+                {accessControlTexts.connectWallet.secondaryButton}
+              </Button>
+              <Button disabled={!isWhitelisted} onClick={handleClick}>
+                {accessControlTexts.connectWallet.button.whitelist}
+              </Button>
+            </>
+          )}
+          {address && !isWhitelisted && !isInWait && (
             <Button secondary onClick={handleClick}>
               {accessControlTexts.connectWallet.button.unknown}
             </Button>
-          </div>
-        )}
+          )}
+        </div>
       </Card>
       <ConnectModal {...{ isOpen, setIsOpen, account }} />
     </>

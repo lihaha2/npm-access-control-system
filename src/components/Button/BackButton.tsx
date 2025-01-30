@@ -4,7 +4,7 @@ const BackButton = ({ backUrl, children }: { backUrl?: string; children?: ReactN
   return (
     <button
       onClick={() => window.open(backUrl)}
-      className={`AccessControlModal_backButton ${!backUrl && 'AccessControlModal_invisible'}`}
+      className={`AccessControlModal_backButton ${!backUrl ? 'AccessControlModal_invisible' : ''}`}
     >
       <div className='AccessControlModal_backButton_content'>
         <svg
