@@ -63,7 +63,6 @@ const SignUp = ({
       const uri = encodeURI(
         `https://x.com/intent/post?text=${twitter.text}&url=${twitter?.url || ''}`
       )
-
       window.open(uri)
       return
     }
