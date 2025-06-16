@@ -1,3 +1,10 @@
+## [1.4.3](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.2...v1.4.3) (2025-06-16)
+
+
+### Bug Fixes
+
+* **corrections:** fix icon, text and button classname ([ce8238f](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/ce8238fd7999eee04c56dc25efcb8da14f22fa37))
+
 ## [1.4.2](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.1...v1.4.2) (2025-01-30)
 
 
