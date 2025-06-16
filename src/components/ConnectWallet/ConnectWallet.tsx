@@ -3,7 +3,7 @@ import Button from '../Button/Button'
 import Card from '../Card/Card'
 import './connectwallet.css'
 import type useAccount from '../../hooks/useAccount'
-import partyIcon from '../../assets/party.svg'
+// import partyIcon from '../../assets/party.svg'
 import ConnectModal from './Modal'
 import { accessControlTexts } from '../../texts'
 
@@ -58,13 +58,13 @@ const ConnectWallet = ({
     if (address && isWhitelisted)
       return {
         title: accessControlTexts.connectWallet.title.whitelist,
-        icon: partyIcon,
+        // icon: partyIcon,
       }
 
     if (address && !isWhitelisted && isInWait)
       return {
         title: accessControlTexts.connectWallet.title.waitlist,
-        icon: partyIcon,
+        // icon: partyIcon,
       }
 
     if (address && !isWhitelisted)
@@ -95,7 +95,11 @@ const ConnectWallet = ({
               >
                 {accessControlTexts.connectWallet.secondaryButton}
               </Button>
-              <Button disabled={!isWhitelisted} onClick={handleClick}>
+              <Button
+                disabled={!isWhitelisted}
+                onClick={handleClick}
+                className='AccessControlModal_card_content__open___button'
+              >
                 {accessControlTexts.connectWallet.button.whitelist}
               </Button>
             </>

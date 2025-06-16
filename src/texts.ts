@@ -4,8 +4,8 @@ export const accessControlTexts = {
     title: {
       initial: 'Are you whitelisted?',
       whitelist: "Congratulations, you're whitelisted!",
-      unknown: "Sorry, you're not in whitelist",
-      waitlist: 'Access Will Be Granted Soon',
+      unknown: "Sorry, you're not on whitelist",
+      waitlist: 'You Will Grant Access Soon',
     },
     button: {
       initial: 'Yes, Connect Wallet',
@@ -39,7 +39,7 @@ export const accessControlTexts = {
         text: 'Some text about immediate access because access code.',
       },
       waitlist: {
-        title: "You're in the Waiting List",
+        title: "You're on the Waiting List",
         text: 'Some text about immediate access because access code.',
       },
     },
