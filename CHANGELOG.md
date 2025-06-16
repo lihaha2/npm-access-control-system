@@ -1,3 +1,10 @@
+## [1.4.4](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.3...v1.4.4) (2025-06-16)
+
+
+### Bug Fixes
+
+* **marquee:** fix marquee speed ([90b54ed](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/90b54ed7d3a0c29181561bb164b583ad3db6e988))
+
 ## [1.4.3](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.2...v1.4.3) (2025-06-16)
 
 
