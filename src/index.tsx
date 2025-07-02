@@ -46,6 +46,10 @@ interface AccessControlModalProps {
     text: string
     url?: string
   }
+  text?: {
+    whitelist?: string
+    waitlist?: string
+  }
 }
 
 /**
@@ -74,6 +78,7 @@ interface AccessControlModalProps {
         url: 'https://entangle.fi',
       }}
       disabled={false}
+      text={{whitelist: `Congratulations! You now have immediate access to explore Xyber's early build.`, waitlist: `You will have access to explore Xyber's early build soon.`}}
   >
     My App
   </AccessControlModal>
@@ -90,6 +95,7 @@ function AccessControlModal({
   projectId,
   additionalInfo,
   twitter,
+  text,
 }: AccessControlModalProps) {
   const [isInWait, setInWait] = useState(false)
   const [isWhitelisted, setIsWhitelisted] = useState(false)
@@ -134,6 +140,7 @@ function AccessControlModal({
             setIsWhitelisted={setIsWhitelisted}
             setInWait={setInWait}
             twitter={twitter}
+            text={text}
           >
             {additionalForm}
           </SignUp>

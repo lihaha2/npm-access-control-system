@@ -30,12 +30,12 @@ export const accessControlTexts = {
     },
     button: {
       initial: 'Fill the form to Sign Up',
-      twitter: 'Share on',
+      twitter: 'Share',
       signed: 'Signed Up',
     },
     successTexts: {
       whitelist: {
-        title: 'You Granted Access to Beta!',
+        title: `You've Been Granted Beta Access!`,
         text: 'Some text about immediate access because access code.',
       },
       waitlist: {

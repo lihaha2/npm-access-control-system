@@ -20,6 +20,10 @@ const App = () => {
               url: 'https://entangle.fi',
             }}
             disabled={false}
+            text={{
+              whitelist: `Congratulations! You now have immediate access to explore Xyber's early build.`,
+              waitlist: `You will have access to explore Xyber's early build soon.`,
+            }}
           >
             My App
           </AccessControlModal>

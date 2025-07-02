@@ -5,13 +5,13 @@
   <h1>Access Control Modal</h1>
 </div>
 
-
 ## Table of Contents
+
 - [Installation](#installation)
 - [Requirements](#requirements)
-    - [Libs](#libs)
-    - [Font](#font)
-    - [Wrapper](#wrapper)
+  - [Libs](#libs)
+  - [Font](#font)
+  - [Wrapper](#wrapper)
 - [Props](#props)
 - [Example](#example)
 - [Contributing](#contributing)
@@ -25,13 +25,15 @@ npm i @entangle-labs/access-control-system-react
 ## Requirements
 
 ### Libs
-  - `react 18` 
-  - `react-dom 18` 
-  - `viem 2.22.8` 
-  - `wagmi 2.14.7` 
-  - `@tanstack/react-query 5.64.1`
+
+- `react 18`
+- `react-dom 18`
+- `viem 2.22.8`
+- `wagmi 2.14.7`
+- `@tanstack/react-query 5.64.1`
 
 ### Font
+
 Import font `Inter` or use custom
 
 ```html
@@ -44,6 +46,7 @@ Import font `Inter` or use custom
 ```
 
 ### Wrapper
+
 ⚠️ Warning - `<AccessControlModal />` should be inside the wagmi provider, tanstack/query-react provider.
 
 ```js
@@ -55,6 +58,7 @@ Import font `Inter` or use custom
 ```
 
 ## Props
+
 ```ts
 interface AccessControlModalProps {
   title?: ReactNode /** title for the form */
@@ -66,15 +70,19 @@ interface AccessControlModalProps {
   backButton?: ReactNode /** Custom JSX component for back button */
   backUrl?: string /** URL for back button */
   disabled?: boolean /** Disable the AccessControlModal if needed*/
-  additionalInfo?: Record<string, string> /** Passes key-value information when the Sign Up button is clicked */
-  twitter?: { /** Used for share button */
-    text: string
+  additionalInfo?: Record<
+    string,
+    string
+  > /** Passes key-value information when the Sign Up button is clicked */
+  twitter?: {
+    /** Used for share button */ text: string
     url?: string
   }
 }
 ```
 
 ## Example
+
 ```js
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -135,6 +143,7 @@ const App = () => {
               text: 'Simple text',
               url: 'https://entangle.fi',
             }}
+            text={{whitelist: `Congratulations! You now have immediate access to explore Xyber's early build.`, waitlist: `You will have access to explore Xyber's early build soon.`}}
             disabled={false}
           >
             My App
@@ -150,10 +159,12 @@ export default App
 
 ## Contributing
 
-### Commit Message Convention 
+### Commit Message Convention
+
 This convention involves a structure that begins with a commit type, followed by an optional scope modifier, a message, and a body or footer for additional information. The main components are:
 
 #### Type: Indicates the type of change the commit contains:
+
 - `feat`: New functionality for the user (minor version bump <code>0.<span style='color:lightgreen;'>1</span>.0</code>).
 - `fix`: Bug fix for user (patch version bump <code>0.0.<span style='color:lightgreen;'>1</span></code>).
 - `docs`: Changes in documentation.
@@ -164,6 +175,7 @@ This convention involves a structure that begins with a commit type, followed by
 - `chore`: Routine tasks, configuration changes, etc. (do not change source or test code).
 
 ### Example
+
 - `feat(authentication): add 'remember me' button`
 - `fix(release): handle exceptions in release process`
 - `docs(readme): update install instructions`

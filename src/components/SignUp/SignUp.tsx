@@ -22,6 +22,10 @@ interface SignUpProps {
     text: string
     url?: string
   }
+  text?: {
+    whitelist?: string
+    waitlist?: string
+  }
 }
 
 const SignUp = ({
@@ -33,6 +37,7 @@ const SignUp = ({
   additional_info,
   setIsWhitelisted,
   setInWait,
+  text,
 }: SignUpProps) => {
   const [isSuccess, setIsSuccess] = useState(false)
   const [isWalletError, setIsWalletError] = useState(false)
@@ -127,8 +132,8 @@ const SignUp = ({
             </h4>
             <p>
               {isWhitelisted
-                ? accessControlTexts.signUp.successTexts.whitelist.text
-                : accessControlTexts.signUp.successTexts.waitlist.text}
+                ? text?.whitelist || accessControlTexts.signUp.successTexts.whitelist.text
+                : text?.waitlist || accessControlTexts.signUp.successTexts.waitlist.text}
             </p>
           </div>
         )}
@@ -169,10 +174,10 @@ const SignUp = ({
           disabled={isSuccess ? isSuccess && !twitter : !wallet || isWalletError}
         >
           {isSuccess && twitter ? (
-            <span className='AccessControlModal_signup_form_shareon'>
-              {accessControlTexts.signUp.button.twitter}{' '}
-              <img src={twitterIcon} width={16} height={16} />
-            </span>
+            <div className='AccessControlModal_signup_form_shareon'>
+              <img src={twitterIcon} width={16} height={16} />{' '}
+              {accessControlTexts.signUp.button.twitter}
+            </div>
           ) : isSuccess ? (
             accessControlTexts.signUp.button.signed
           ) : (
