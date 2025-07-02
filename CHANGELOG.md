@@ -1,3 +1,10 @@
+## [1.4.5](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.4...v1.4.5) (2025-07-02)
+
+
+### Bug Fixes
+
+* **text:** adds text props for whitelist and waitlist ([9c9b512](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/9c9b51235a2a0f0bf15bf2d97769fb59c65e174a))
+
 ## [1.4.4](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.3...v1.4.4) (2025-06-16)
 
 
