@@ -1,3 +1,12 @@
+## [1.4.7](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.6...v1.4.7) (2025-07-08)
+
+
+### Bug Fixes
+
+* **build:** maybe fix ([3193345](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/31933457e6c90ac7b06c8d805318786a90c7287f))
+* **dev mode:** update deps for fixing running dev mode ([5e66a3e](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/5e66a3e3783475bd624b9f10d3cddbf03e13f1ef))
+* **marquee:** added custom speed; increase default speed to 10 ([ef4ee51](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/ef4ee511ac1ea2ed5b3aa5ac7c17719d0957e75b))
+
 ## [1.4.6](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.5...v1.4.6) (2025-07-08)
 
 
