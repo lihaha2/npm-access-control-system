@@ -27,6 +27,10 @@ interface AccessControlModalProps {
   media?: ReactNode
   /** Custom JSX component for marquee if needed */
   marquee?: ReactNode
+  /** Custom scroll amount for marquee if needed
+   * @default 10
+   */
+  marqueeSpeed?: number
   /** Custom JSX component for back button */
   backButton?: ReactNode
   /** URL for back button */
@@ -65,6 +69,7 @@ interface AccessControlModalProps {
         <img src='https://blog.entangle.fi/content/images/size/w2000/2024/02/Introducing-Entangle.jpg' />
       }
       marquee={Array.from({ length: 100 }).flatMap(() => ' Welcome to Entangle ')}
+      marqueeSpeed={10}
       backButton={
         <img
           src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Back-to-the-future-logo.svg/1200px-Back-to-the-future-logo.svg.png'
@@ -89,6 +94,7 @@ function AccessControlModal({
   additionalForm,
   media,
   marquee,
+  marqueeSpeed = 10,
   backButton,
   backUrl,
   disabled,
@@ -145,7 +151,9 @@ function AccessControlModal({
             {additionalForm}
           </SignUp>
         </div>
-        <Marquee projectId={projectId}>{marquee}</Marquee>
+        <Marquee projectId={projectId} marqueeSpeed={marqueeSpeed}>
+          {marquee}
+        </Marquee>
         <Decorations />
       </div>
       {media}

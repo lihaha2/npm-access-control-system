@@ -3,7 +3,15 @@ import { getLastWaitlist } from '../../constants/api'
 import { accessControlTexts } from '../../texts'
 import './marquee.css'
 
-const Marquee = ({ children, projectId }: { children?: ReactNode; projectId: number }) => {
+const Marquee = ({
+  children,
+  projectId,
+  marqueeSpeed,
+}: {
+  children?: ReactNode
+  projectId: number
+  marqueeSpeed: number
+}) => {
   const [waitList, setWaitlist] = useState<string[]>([])
 
   useEffect(() => {
@@ -21,11 +29,12 @@ const Marquee = ({ children, projectId }: { children?: ReactNode; projectId: num
     // @ts-ignore
     <marquee
       className='AccessControlModal_content_marquee'
-      scrolldelay='30'
-      scrollamount='1'
-      truespeed
+      // scrolldelay='1'
+      scrollamount={marqueeSpeed}
     >
-      {children || waitList.length ? waitList : ' '}
+      {children || waitList.length
+        ? waitList
+        : `0x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa00x6b9AC917C4c4ab3ca7A4e7f2544520E29c220B66 ${accessControlTexts.marquee}\xa0\xa0\xa0\xa0`}
       {/* @ts-ignore */}
     </marquee>
   )

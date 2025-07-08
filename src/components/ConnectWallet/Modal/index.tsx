@@ -3,9 +3,9 @@ import { Modal } from './Modal'
 import ModalButton from './ModalButton'
 import { walletIcons } from '../../../constants/wallets'
 import useAccount from '../../../hooks/useAccount'
-import type { Connector } from '@wagmi/core'
 import useConnectors from '../../../hooks/useConnectors'
 import { accessControlTexts } from '../../../texts'
+import type { Connector } from 'wagmi'
 
 const ConnectModal = ({
   isOpen,
