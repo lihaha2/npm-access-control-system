@@ -1,3 +1,10 @@
+## [1.4.6](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.5...v1.4.6) (2025-07-08)
+
+
+### Bug Fixes
+
+* **types:** fix detecting types for projects ([b999555](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/commit/b99955596b5bc143bd0d0d04f413b9c0fca627e4))
+
 ## [1.4.5](https://gitlab.ent-dx.com/entangle/whitelist/front-npm/compare/v1.4.4...v1.4.5) (2025-07-02)
 
 
